@@ -691,9 +691,27 @@ $('onbB').onclick=()=>stage()==='flujo'?addArea():addCargo();
 
 
 /* armado local de pasos */
-const FILL=/(^|\s)(e+h+|e+m+|este|pues|o sea|bueno|digamos|como que)(?=[\s,.]|$)/gi;
-const capz=x=>x.charAt(0).toUpperCase()+x.slice(1);
-function cleanPhrase(p){return p.replace(FILL,' ').replace(/^[\s,]*(y\s+|que\s+)?(luego|después|despues|entonces|posteriormente|finalmente|por último|ahora|primero|segundo|tercero|enseguida|a continuación)?[\s,]*/i,'').replace(/\s+/g,' ').replace(/[.,;\s]+$/,'').trim()}
+const FILL=/$^/g;
+const FILL_PH=['ay no me acuerdo','no me acuerdo bien','me acuerdo','yo no sé','yo no se','no sé','no se','no me acuerdo','no recuerdo','la verdad','mejor dicho','o sea','como se llama','cómo se llama','cómo es que se llama','como es que se llama','digamos que','digamos','como que','tipo que','es que','pues nada','y ya','y listo','y eso','¿sí?','¿no?','¿cierto?','¿verdad?','ay no','ay','uy','ah','eh','ehh','em','emm','mmm','mm','este','pues','bueno','obvio','obvi','obviamente','tipo','vale','okey','ok','ya','listo','nada','digo','cierto','o algo así','más o menos','entonces'];
+const FILL_RE=new RegExp('(^|[\\s,.;¿¡])('+FILL_PH.sort((a,b)=>b.length-a.length).map(x=>x.replace(/[?¿.*+()[\]]/g,'\\$&')).join('|')+')(?=[\\s,.;!?]|$)','gi');
+const VIRR={hago:'hacer',pongo:'poner',salgo:'salir',tengo:'tener',voy:'ir',digo:'decir',traigo:'traer',vengo:'venir',doy:'dar',veo:'ver',leo:'leer',pido:'pedir',sigo:'seguir',elijo:'elegir',consigo:'conseguir',recibo:'recibir',escribo:'escribir',imprimo:'imprimir',subo:'subir',abro:'abrir',cierro:'cerrar',empiezo:'empezar',comienzo:'comenzar',vuelvo:'volver',muevo:'mover',devuelvo:'devolver',compruebo:'comprobar',encuentro:'encontrar',muestro:'mostrar',cuento:'contar',pruebo:'probar',introduzco:'introducir',traduzco:'traducir',conozco:'conocer',ofrezco:'ofrecer',agradezco:'agradecer',distribuyo:'distribuir',incluyo:'incluir',construyo:'construir',sirvo:'servir',mido:'medir',repito:'repetir',corrijo:'corregir',dirijo:'dirigir',exijo:'exigir',escojo:'escoger',recojo:'recoger',protejo:'proteger',cojo:'coger',hiervo:'hervir',siento:'sentar',caliento:'calentar',friego:'fregar',riego:'regar',prendo:'prender',enciendo:'encender',extiendo:'extender',entiendo:'entender',atiendo:'atender',respondo:'responder',escondo:'esconder',vendo:'vender',meto:'meter',como:'comer',bebo:'beber',debo:'deber',puedo:'poder',quiero:'querer',suelo:'soler',coloco:'colocar',busco:'buscar',saco:'sacar',marco:'marcar',toco:'tocar',verifico:'verificar',aplico:'aplicar',explico:'explicar',identifico:'identificar',clasifico:'clasificar',notifico:'notificar',rectifico:'rectificar',justifico:'justificar',llego:'llegar',pago:'pagar',entrego:'entregar',cargo:'cargar',descargo:'descargar',agrego:'agregar',alcanzo:'alcanzar',organizo:'organizar',realizo:'realizar',analizo:'analizar',autorizo:'autorizar',utilizo:'utilizar',actualizo:'actualizar',finalizo:'finalizar',paso:'pasar',reviso:'revisar'};
+const NOT_VERB=new Set(['caso','paso','proceso','sistema','correo','medico','médico','equipo','servicio','insumo','formato','documento','producto','cargo','registro']);
+function toInf(w){const l=w.toLowerCase();if(VIRR[l])return VIRR[l];if(/o$/.test(l)&&l.length>3)return l.slice(0,-1)+'ar';return null}
+function infinitive(p){let w=p.split(' ');if(!w.length)return p;
+  if(/^(yo|y|que|también|tambien|luego|ya)$/i.test(w[0]))w=w.slice(1);
+  let refl='',obj='';
+  if(/^(me|nos)$/i.test(w[0])&&w[1]){refl='se';w=w.slice(1)}
+  else if(/^(lo|la|los|las|le|les)$/i.test(w[0])&&w[1]){obj=w[0].toLowerCase();w=w.slice(1)}
+  const m0=(w[0]||'').match(/^([^,.;]*)([,.;]*)$/)||['','',''];const first=m0[1],tail=m0[2],low=first.toLowerCase();
+  if(NOT_VERB.has(low)&&!(refl||obj)&&low!=='reviso')return w.join(' ');
+  const inf=/o$|^voy$|^doy$/i.test(first)?toInf(first):null;
+  if(!inf)return w.join(' ');
+  return [inf+(refl||obj)+tail,...w.slice(1)].join(' ').replace(/^([^,]+),\s*/,'$1 ')}
+function cleanPhrase(p){let t=' '+p+' ';for(let i=0;i<3;i++)t=t.replace(FILL_RE,'$1');
+  t=t.replace(/^[\s,.;]*(y\s+|que\s+)?(luego|después|despues|posteriormente|finalmente|por último|ahora|primero|segundo|tercero|enseguida|a continuación)?[\s,]*/i,'');
+  t=t.replace(/\s+([,.;])/g,'$1').replace(/([,.;]){2,}/g,'$1').replace(/^[\s,.;]+/,'').replace(/\s+/g,' ').replace(/[.,;\s]+$/,'').trim();
+  t=infinitive(t);t=t.replace(/(^|\s)(y|e)\s+(?:me\s+)?([a-záéíóúñ]+o)\b/gi,(m,s0,c,v)=>{const i=toInf(v);return i&&!NOT_VERB.has(v.toLowerCase())?s0+c+' '+i:m});return t.charAt(0).toUpperCase()+t.slice(1)}
+
 function localSteps(txt){const parts=txt.split(/[.;\n!?]+|,?\s+(?=(?:y\s+)?(?:luego|después|despues|entonces|posteriormente|finalmente|por último|ahora|enseguida|a continuación)\b)/i).map(cleanPhrase).filter(x=>x.split(' ').length>=2);
   const out=[];for(const p of parts){const w=p.split(' ');const nombre=capz(w.slice(0,8).join(' '));if(out.length&&out[out.length-1].nombre.toLowerCase()===nombre.toLowerCase())continue;out.push({nombre,detalle:w.length>8?capz(p):''})}return out.slice(0,20)}
 
