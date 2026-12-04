@@ -147,7 +147,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
     <div class="card"><h2 style="font-size:20px">Ingresos por día · últimos 14 días</h2><div class="bars" id="admBars"></div></div>
     <div class="card"><h2 style="font-size:20px">Usuarios más activos</h2><div id="admTop"></div></div>
   </div>
-  <div class="card" style="margin-bottom:16px"><h2 style="font-size:20px;margin-bottom:8px">Usuarios creados</h2><div class="scroll"><table class="stack"><thead><tr><th>Nombre</th><th>Usuario</th><th>Creado</th><th>Último ingreso</th><th class="n">Ingresos</th><th class="n">Flujos</th><th class="n">Tomas</th><th>Contraseña</th></tr></thead><tbody id="admU"></tbody></table></div></div>
+  <div class="card" style="margin-bottom:16px"><h2 style="font-size:20px;margin-bottom:8px">Usuarios creados</h2><div class="scroll"><table class="stack"><thead><tr><th>Nombre</th><th>Usuario</th><th>Correo</th><th>Creado</th><th>Último ingreso</th><th class="n">Ingresos</th><th class="n">Flujos</th><th class="n">Tomas</th><th>Contraseña</th></tr></thead><tbody id="admU"></tbody></table></div></div>
   <div class="card"><h2 style="font-size:20px;margin-bottom:8px">Flujos creados</h2><div class="scroll"><table class="stack"><thead><tr><th>Flujo</th><th>Usuario</th><th>Cargos</th><th class="n">Actividades</th><th class="n">Tomas</th><th>Última actualización</th></tr></thead><tbody id="admF"></tbody></table></div></div>
 </div></div>
 <style>
@@ -679,7 +679,7 @@ async function loadAdmin(){if(!db){$('admMsg').textContent='El panel necesita co
     $('admBars').innerHTML=days.map((d,i)=>`<div class="b"><em>${cnt[i]||''}</em><i style="height:${cnt[i]/mx*80}%"></i><small>${d.getDate()}/${d.getMonth()+1}</small></div>`).join('');
     const top=[...us].sort((a,b)=>(+b.logins||0)-(+a.logins||0)).slice(0,6);
     $('admTop').innerHTML=top.length?top.map(x=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><span class="av">${esc((x.name||x.u).split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase())}</span><div style="flex:1;min-width:0"><b>${esc(x.name||x.u)}</b><div style="font-size:13px;color:var(--mute)">Último ingreso: ${esc(fd(x.last))}</div></div><span class="tag">${+x.logins||0} ingreso${(+x.logins||0)===1?"":"s"}</span></div>`).join(''):'<p style="color:var(--mute)">Aún no hay usuarios.</p>';
-    $('admU').innerHTML=us.sort((a,b)=>(b.last||0)-(a.last||0)).map(x=>`<tr><td class="name">${esc(x.name||'')}</td><td>${esc(x.u)}</td><td>${esc(fd(x.created))}</td><td>${esc(fd(x.last))}</td><td class="n">${+x.logins||0}</td><td class="n">${x.fl.length}</td><td class="n">${x.fl.reduce((p,f)=>p+f.t,0)}</td><td>${x.resetReq?'<span class="warn">Pidió restablecer</span> ':''}${x.mustChange?'<span class="tag">Clave temporal</span> ':''}<button type="button" class="del" data-reset="${esc(x.u)}">Restablecer</button></td></tr>`).join('')||'<tr><td colspan="8">Sin usuarios</td></tr>';
+    $('admU').innerHTML=us.sort((a,b)=>(b.last||0)-(a.last||0)).map(x=>`<tr><td class="name">${esc(x.name||'')}</td><td>${esc(x.u)}</td><td>${esc(x.email||'—')}</td><td>${esc(fd(x.created))}</td><td>${esc(fd(x.last))}</td><td class="n">${+x.logins||0}</td><td class="n">${x.fl.length}</td><td class="n">${x.fl.reduce((p,f)=>p+f.t,0)}</td><td>${x.resetReq?'<span class="warn">Pidió restablecer</span> ':''}${x.mustChange?'<span class="tag">Clave temporal</span> ':''}<button type="button" class="del" data-reset="${esc(x.u)}">Restablecer</button></td></tr>`).join('')||'<tr><td colspan="9">Sin usuarios</td></tr>';
     $('admF').innerHTML=fl.sort((a,b)=>(b.upd||0)-(a.upd||0)).map(f=>`<tr><td class="name">${esc(f.name)}</td><td>${esc(f.un||f.u)}</td><td>${f.cargos.map(c=>`<span class="tag">${esc(c)}</span>`).join(' ')}</td><td class="n">${f.acts}</td><td class="n">${f.t}</td><td>${esc(fd(f.upd))}</td></tr>`).join('')||'<tr><td colspan="6">Sin flujos</td></tr>';
     $('admMsg').textContent='Actualizado '+new Date().toLocaleTimeString('es-CO');const pend=us.filter(x=>x.resetReq);if(pend.length)$('admMsg').innerHTML=`<span class="warn">${pend.length} solicitud${pend.length>1?'es':''} de restablecer contraseña: ${esc(pend.map(x=>x.name||x.u).join(', '))}</span>`;}
   catch(e){$('admMsg').textContent='No se pudo cargar el panel. Intenta «Actualizar».'}}
@@ -925,12 +925,12 @@ $('lgF').onsubmit=async e=>{e.preventDefault();const E=$('lgE'),B=$('lgB');E.tex
     else{const m=await mailOf(v);if(!m){E.textContent='Usuario o contraseña incorrectos.';return}await auth.signInWithEmailAndPassword(m,p)}
   }catch(err){creating=false;E.textContent=authErr(err)}finally{B.disabled=false;B.textContent=txt}};
 async function userByUid(id){const s=await db.collection('cuentas').where('uid','==',id).limit(1).get();return s.docs[0]?{u:s.docs[0].id,...s.docs[0].data()}:null}
-let unsub=null,uname=null;
+let unsub=null,uname=null,cmDo=false;
 async function seedOwner(){const out={};try{if(me&&me.id){const s=await db.collection('data/users/'+me.id).get();for(const d of s.docs){const v=d.data();if(v&&(v.cargos||v.acts&&v.cfg))out[d.id]=JSON.parse(JSON.stringify(v))}}}catch(e){}
   try{const s=await db.collection('areas').get();for(const d of s.docs){const v=d.data();if(v&&(v.cargos||v.acts&&v.cfg)&&!out[d.id])out[d.id]=JSON.parse(JSON.stringify(v))}}catch(e){}
   for(const k of['tiempos-hosp-v1',me&&me.id?'tiempos-hosp-v1-'+me.id:'']){if(!k)continue;try{const s=JSON.parse(localStorage.getItem(k)||'null');if(s&&s.areas)for(const id in s.areas)if(!out[id])out[id]=s.areas[id]}catch(e){}}
   return out}
-async function enter(u,name,isNew){uname=u;trackLogin(u);$('admBtn').hidden=!ADMINS.includes(u);
+async function enter(u,name,isNew){uname=u;try{const ac=await getAcc(u);cmDo=!(ac&&ac.cmClean)}catch(e){cmDo=false}trackLogin(u);$('admBtn').hidden=!ADMINS.includes(u);
   LS='tiempos-hosp-v1-u-'+u;let own=null;try{own=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
   areas={};if(own&&own.areas&&Object.keys(own.areas).length){areas=own.areas;cur=own.cur}
   else if(isNew&&db&&me&&me.isOwner){areas=await seedOwner()}
@@ -943,7 +943,7 @@ function startSync(){if(unsub){unsub();unsub=null}if(!db){$('sync').textContent=
   unsub=col.onSnapshot(snap=>{if(!snap.metadata.fromCache)clearTimeout(timer);
     const remote={};for(const d of snap.docs){const v=d.data();if(v&&(v.cargos||v.acts&&v.cfg))remote[d.id]=JSON.parse(JSON.stringify(v))}
     for(const id in remote){if(busy[id]||q[id]&&!first)continue;if(!areas[id]||(remote[id].upd||0)>=(areas[id].upd||0))areas[id]=remote[id]}
-    if(first&&!snap.metadata.fromCache){first=false;for(const id in areas)if(!remote[id])flush(id)}
+    if(first&&!snap.metadata.fromCache){first=false;if(cmDo){cmDo=false;for(const id of Object.keys(areas)){const ar=mig(areas[id]);const nm=(ar.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const nt=ar.cargos.reduce((p,c)=>p+c.acts.reduce((q,x)=>q+x.t.length,0),0);if(nm==='central de mezclas'&&!nt){delete areas[id];delete remote[id];clearTimeout(q[id]);delete q[id];try{col.doc(id).delete()}catch(e){}}}if(!areas[cur])cur=Object.keys(areas)[0];try{putAcc(uname,{cmClean:true})}catch(e){}}for(const id in areas)if(!remote[id])flush(id)}
     if(!snap.metadata.fromCache)$('sync').textContent='Guardado en la nube · solo usted ve sus estudios';
     saveLocal();if(!t0&&document.activeElement?.tagName!=='INPUT'&&document.activeElement?.tagName!=='TEXTAREA')render()},
     ()=>{clearTimeout(timer);$('sync').textContent='Guardado en este equipo'})}
