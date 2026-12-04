@@ -68,6 +68,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
 .lgF .go2:disabled{opacity:.6}
 .rem{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.rem input{width:18px;min-height:18px;padding:0}
 .lgst{margin:0;font-size:13px;text-align:center;color:var(--mute)}.lgst.ok::before{content:'● ';color:#2e9d5b}.lgst.bad{color:var(--red);background:var(--warnbg);padding:10px;border-radius:12px;text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lgF input.ro{background:#EFE7FE;color:#321275;font-weight:600;cursor:default}
 .remrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.fgt{border:0;background:none;padding:0;min-height:32px;color:#5021D5;font-size:14px}.okm{margin:0;color:#0b6b3a;font-size:14px}.okm:empty{display:none}
 .err{color:var(--red);font-size:14px;min-height:1.2em;margin:0}
 .lgFoot{font-size:13px;color:var(--mute);text-align:center;margin-top:4px}
@@ -104,7 +105,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
     <div class="seg" role="tablist"><button type="button" class="on" id="tabIn" role="tab">Ingresar</button><button type="button" id="tabNew" role="tab">Crear usuario</button></div>
     <h2 id="lgT">Bienvenido</h2>
     <p class="sub" id="lgS">Ingrese con su usuario.</p>
-    <div id="fName" hidden><label for="lgN">Nombre completo</label><div class="fld"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="lgN" autocomplete="name"></div></div>
+    <div id="fName" hidden><div class="two"><div><label for="lgN">Nombres</label><div class="fld"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="lgN" autocomplete="given-name" placeholder="Ej. Ana María"></div></div><div><label for="lgA">Apellidos</label><div class="fld"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="lgA" autocomplete="family-name" placeholder="Ej. Gómez Ruiz"></div></div></div></div>
     <div id="fMail" hidden><label for="lgC">Correo (para recuperar la contraseña)</label><div class="fld"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="lgC" type="email" autocomplete="email"></div></div>
     <div><label for="lgU">Usuario o correo</label><div class="fld"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-4 7.5"/></svg><input id="lgU" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ej. mperez"></div></div>
     <div><label for="lgP">Contraseña</label><div class="fld"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="lgP" type="password" autocomplete="current-password"></div></div>
@@ -149,7 +150,42 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
   <div class="card" style="margin-bottom:16px"><h2 style="font-size:20px;margin-bottom:8px">Usuarios creados</h2><div class="scroll"><table class="stack"><thead><tr><th>Nombre</th><th>Usuario</th><th>Creado</th><th>Último ingreso</th><th class="n">Ingresos</th><th class="n">Flujos</th><th class="n">Tomas</th><th>Contraseña</th></tr></thead><tbody id="admU"></tbody></table></div></div>
   <div class="card"><h2 style="font-size:20px;margin-bottom:8px">Flujos creados</h2><div class="scroll"><table class="stack"><thead><tr><th>Flujo</th><th>Usuario</th><th>Cargos</th><th class="n">Actividades</th><th class="n">Tomas</th><th>Última actualización</th></tr></thead><tbody id="admF"></tbody></table></div></div>
 </div></div>
-<nav class="tb"><div class="tbi"><span class="tbb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><b>MideHOMI</b><div class="who" id="who" hidden><button type="button" id="admBtn" hidden>Panel admin</button><span class="av" id="whoAv"></span><b id="whoName"></b><button type="button" id="logout">Cerrar sesión</button></div></div></nav>
+<style>
+.rolv{position:fixed;inset:0;z-index:55;background:light-dark(#fbf9ff,#120e24);overflow:auto}
+.rolv[hidden]{display:none}
+.rolI{max-width:1100px;margin:0 auto;padding:22px max(4vw,14px) 120px}
+.rolH{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.rolH h2{font-size:clamp(22px,2.6vw,30px);margin-right:auto}
+.rsec{margin-bottom:14px}.rsec>summary{cursor:pointer;list-style:none;font-family:Poppins,sans-serif;font-weight:600;font-size:18px;color:#321275;padding:4px 0}
+.rsec>summary::-webkit-details-marker{display:none}.rsec>summary::before{content:'▸ ';color:#5021D5}.rsec[open]>summary::before{content:'▾ '}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 14px;margin-top:10px}
+.rg .w{grid-column:1/-1}
+.rg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin-top:10px}@media(max-width:700px){.rg3{grid-template-columns:minmax(0,1fr)}}
+.rolv textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink);resize:vertical}
+.ract{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--bg)}
+.ract h3{margin:0 0 6px;font-family:Poppins,sans-serif;font-size:16px;color:#321275;display:flex;gap:8px;align-items:center}
+.ract h3 span{width:28px;height:28px;border-radius:50%;background:#5021D5;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.camb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px dashed #9B7BF0;border-radius:14px;color:#5021D5;font-weight:600;cursor:pointer;background:var(--bg);margin:0}.camt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.camt img{width:56px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.rsum{margin:0 0 10px;font-size:14px;color:#2e7d4f;font-weight:600}.rdet{margin-top:10px}.rdet>summary{cursor:pointer;color:#5021D5;font-weight:600;font-size:14px}
+.ract.std{background:#F7F3FF}.ract.std h3::after{content:'Siempre incluida';margin-left:auto;font-size:12px;font-family:Inter;font-weight:600;padding:3px 10px;border-radius:999px;background:#321275;color:#fff}
+.syms{display:flex;flex-wrap:wrap;gap:6px}.syms label{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink);cursor:pointer;margin:0}
+.syms input{width:16px;min-height:16px;padding:0}
+.fotos{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fotos .ft{position:relative;width:110px;height:82px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.fotos .ft img{width:100%;height:100%;object-fit:cover}.fotos .ft button{position:absolute;top:3px;right:3px;min-height:24px;width:24px;padding:0;border-radius:50%;font-size:12px;background:#fff}
+.fotos label.addf{display:inline-flex;align-items:center;justify-content:center;width:110px;height:82px;border:1px dashed #9B7BF0;border-radius:10px;color:#5021D5;font-weight:600;font-size:13px;cursor:pointer;text-align:center;margin:0}
+.rbar{position:fixed;left:0;right:0;bottom:0;z-index:56;background:light-dark(#ffffffee,#15112bee);border-top:1px solid var(--line);padding:12px max(4vw,14px);display:flex;justify-content:center;gap:10px}
+.rbar[hidden]{display:none}
+.rbar .dl{min-height:52px;padding:0 30px;font-size:17px;border:0;border-radius:14px;background:linear-gradient(90deg,#5021D5,#651DFD);color:#fff}
+.rolcta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.rolcta p{margin:0;color:var(--mute);flex:1 1 300px}
+.rolcta button{min-height:52px;padding:0 24px;font-size:16px;border:0;border-radius:14px;background:#321275;color:#fff}
+.rhint{font-size:13px;color:var(--mute);margin:2px 0 0}
+</style>
+<div class="rolv" id="rolv" hidden><div class="rolI">
+  <div class="rolH"><h2 id="rolT">Ficha del rol</h2><button type="button" id="rolX">Volver a la app</button></div>
+  <p class="rhint" style="margin-bottom:14px">Se llena con la plantilla oficial <b>PL-GCMO-10</b>. Las actividades, pasos y tiempos se toman de lo que mediste; completa lo demás y pulsa <b>Descargar ROL</b>. Todo se guarda solo.</p>
+  <div id="rolBody"></div>
+</div></div>
+<div class="rbar" id="rolBar" hidden><button type="button" class="dl" id="rolDl">⬇ Descargar ROL</button></div>
+<nav class="tb"><div class="tbi"><span class="tbb"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><b>MideHOMI</b><span class="sync" id="sync" style="margin:0 0 0 10px;font-family:Inter,sans-serif">Guardando…</span><div class="who" id="who" hidden><button type="button" id="admBtn" hidden>Panel admin</button><span class="av" id="whoAv"></span><b id="whoName"></b><button type="button" id="logout">Cerrar sesión</button></div><img src="logo.png" alt="HOMI" class="tblogo"></div></nav>
 <style>.tb{position:sticky;top:0;z-index:40;background:light-dark(#ffffffe6,#15112be6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .tbi{max-width:1240px;margin:0 auto;padding:8px max(4vw,14px);display:flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;color:var(--tit)}
 .tbb{width:34px;height:34px;border-radius:10px;background:#5021D5;display:grid;place-items:center}
@@ -159,32 +195,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
 @media(max-width:600px){.who b{display:none}}</style>
 <style>
 .top{position:relative;overflow:hidden;background:light-dark(#ffffffcc,#15112bdd);border-bottom:1px solid var(--line);padding-bottom:0!important}
-.top .arc{position:absolute;right:-60px;top:-40px;width:420px;height:320px;pointer-events:none}
+.top .arc{position:absolute;right:-40px;top:-60px;width:260px;height:200px;pointer-events:none}
 .top .wrap{position:relative;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;justify-content:space-between}
-.logo{height:52px;width:auto;display:block}
-.eye{font-size:13px;font-weight:700;letter-spacing:.12em;color:#5021D5;margin-bottom:8px}
-.top h1{font-size:clamp(32px,5vw,58px);line-height:1.02}
-.top h1 .l{font-weight:300;color:var(--ink);display:block}
-.top h1 .b{font-weight:700;color:#5021D5;display:block}
-.top p{margin:6px 0 0;color:var(--mute)}
+.logo{height:40px;width:auto;display:block}
+.eye{font-size:12px;font-weight:700;letter-spacing:.12em;color:#5021D5;margin-bottom:4px}
+.top h1{font-size:clamp(24px,2.8vw,34px);line-height:1.15}
+.top h1 .l{font-weight:300;color:var(--ink)}
+.top h1 .b{font-weight:700;color:#5021D5}
+.top p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .sync{font-size:13px;color:var(--mute);margin-top:6px}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .pill{border:0;border-radius:10px 10px 0 0;background:#EFE7FE;color:#5021D5;min-height:42px;padding:0 16px}
 .pill.on{background:#5021D5;color:#fff}
 .pw{display:inline-flex;align-items:stretch;border-radius:10px 10px 0 0}.pw.on{background:#5021D5}.pw .px{min-height:42px;width:34px;padding:0;border:0;background:transparent;color:#EFE7FE;border-radius:0}.pw .px:hover{color:#fff;background:#ffffff1f}.pw .px:last-child{border-radius:0 10px 0 0}
 .pill.add{background:transparent;border:1px dashed #9B7BF0}
 @media(max-width:600px){.top h1{font-size:34px}.logo{height:34px;order:-1}.top .wrap{flex-direction:column}}
 </style>
-<header class="band top"><svg class="arc" viewBox="0 0 420 320" aria-hidden="true"><path d="M120 330C90 160 170 40 290 60s150 170 60 270" stroke="#EFE7FE" stroke-width="44" fill="none" stroke-linecap="round"/></svg><div class="wrap">
+<header class="band top" style="padding-top:18px"><svg class="arc" viewBox="0 0 420 320" aria-hidden="true"><path d="M120 330C90 160 170 40 290 60s150 170 60 270" stroke="#EFE7FE" stroke-width="44" fill="none" stroke-linecap="round"/></svg><div class="wrap">
   <div style="flex:1 1 420px">
     <div class="eye">HOMI · MEDICIÓN DE TIEMPOS Y CAPACIDAD DEL EQUIPO</div>
     <h1><span class="l">Estudio de tiempos</span> <span class="b">y cargas de trabajo</span></h1>
     <p>Mide cada actividad por cargo y por persona, y conoce la capacidad real del equipo.</p>
-        <div class="sync" id="sync">Guardando en este navegador…</div>
     <div class="pills" id="pills" role="tablist" aria-label="Áreas"></div>
   </div>
-  <img class="logo" alt="HOMI" src="logo.png">
-</div></header>
+  </div></header>
 
 <style>
 .main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px}
@@ -228,14 +262,31 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
 .cg .px{padding:0 9px;color:#C9B8FA}.cg.on .px:hover{color:#fff}
 .cg.add{border-style:dashed;border-color:#9B7BF0}.cg.add button{color:#5021D5}
 </style>
-<section class="band" style="padding-bottom:0"><div class="wrap"><div class="chead"><h2>Cargos del flujo</h2><span>Elige el cargo que vas a medir</span></div><div class="cgrid" id="cargos"></div></div></section>
-<section class="band"><div class="wrap main">
+<style>
+.onb{max-width:760px;margin:0 auto;text-align:center;padding:36px 28px}
+.osteps{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.os{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--soft);color:var(--mute);font-size:14px;font-weight:600;border:1px solid var(--line)}
+.os b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#EFE7FE;color:#5021D5;font-size:13px}
+.os.cur{background:#5021D5;color:#fff;border-color:#5021D5}.os.cur b{background:#fff}
+.os.done{color:#321275}.os.done b{background:#321275;color:#fff}
+.onb h2{font-size:clamp(24px,3vw,32px)}.onb p{color:var(--mute);margin:10px auto 22px;max-width:52ch}
+.onb button{min-height:56px;padding:0 28px;font-size:17px;border:0;border-radius:14px;background:linear-gradient(90deg,#5021D5,#651DFD);color:#fff}
+</style>
+<section class="band" id="onb" hidden><div class="wrap card onb">
+  <div class="osteps"><span class="os cur" id="onbN1"><b>1</b>Flujo</span><span class="os" id="onbN2"><b>2</b>Cargo</span><span class="os" id="onbN3"><b>3</b>Persona</span></div>
+  <h2 id="onbT">Empieza creando tu primer flujo</h2>
+  <p id="onbP"></p>
+  <button type="button" id="onbB">+ Agregar flujo</button>
+</div></section>
+<section class="work band" style="padding-bottom:0"><div class="wrap"><div class="chead"><h2>Cargos del flujo</h2><span>Elige el cargo que vas a medir</span></div><div class="cgrid" id="cargos"></div></div></section>
+<section class="work band"><div class="wrap main">
   <div class="clock" aria-label="Cronómetro">
     <div><label for="act">Actividad que vas a medir</label><select id="act"></select></div>
     <div><label>¿Quién hace la actividad?</label><div class="ppl" id="per" role="radiogroup" aria-label="Persona observada"></div></div>
     <div class="midiendo" id="midiendo"></div>
     <div><div class="time" id="time" aria-live="off">0:00.0</div><div class="tunits">minutos : segundos . décimas</div><div class="tdec" id="tdec">= 0,00 min</div><div class="curstep" id="curstep"></div></div>
     <button class="go" id="go" type="button">Iniciar</button>
+    <label class="camb" id="camB">📷 Tomar foto de esta actividad<input type="file" accept="image/*" capture="environment" multiple hidden id="camI"></label><div class="camt" id="camT"></div>
     <div class="row">
       <button class="ghost" id="lap" type="button" disabled>Guardar y seguir</button>
       <button class="ghost" id="cancel" type="button" disabled>Descartar</button>
@@ -298,7 +349,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
 @media(max-width:860px){.pp{grid-template-columns:minmax(0,1fr)}}
 .pp textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);resize:vertical}
 .bigmic{min-height:64px;width:100%;font-size:18px;border:0;background:#5021D5;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:14px}
-.bigmic.rec{background:#321275}.bigmic.rec.on{background:#b3261e}
+.aviso{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14px}.aviso[hidden]{display:none}
+.ppmode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ppmode button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:#321275}
+.ppmode button small{font-weight:400;font-size:12px;color:var(--mute)}
+.ppmode button.on{border:2px solid #5021D5;background:#F7F3FF}
+.ppguide{margin:2px 0 0;padding:12px 14px 12px 34px;border-radius:12px;background:var(--soft);font-size:14px;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.ppguide li::marker{color:#5021D5;font-weight:700}
+.tblogo{height:30px;width:auto;margin-left:14px;padding-left:14px;border-left:1px solid var(--line)}
+.bigmic.rec{background:linear-gradient(90deg,#5021D5,#651DFD)}#ppMic{display:none!important}
+.steps li.live .t{font-weight:500}.steps li.run{border-color:#b3261e;background:#fff5f4}.steps li.run .tm{color:#b3261e}.bigmic.rec.on{background:#b3261e}
 .bigmic.on{background:#651DFD;animation:pulse 1.2s infinite}
 .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .steps li{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
@@ -311,14 +371,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
 .obs{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--warnbg);color:var(--red);font-size:14px}
 .curstep{text-align:center;font-weight:600;color:#5021D5;min-height:1.5em;margin-top:6px}
 </style>
-<section class="band" style="padding-top:0"><div class="wrap card">
+<section class="work band" style="padding-top:0"><div class="wrap card">
   <h2>Paso a paso de la actividad</h2>
-  <p style="margin:4px 0 16px;color:var(--mute)">Pide a quien hace la actividad que cuente en voz alta lo que hace, en orden. La app arma los pasos y luego cronometras cada paso.</p>
-  <div class="pp">
+  <p style="margin:4px 0 16px;color:var(--mute)">La persona dice en voz alta cada paso mientras trabaja y la app cronometra cada uno.</p>
+  <div class="pp" id="ppBox">
     <div style="display:flex;flex-direction:column;gap:10px">
+      
       <div><label for="ppAct">Actividad</label><select id="ppAct"></select></div>
-      <button type="button" class="bigmic rec" id="ppRec" hidden><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg><span>Grabar y cronometrar</span></button>
-      <p class="mhint" id="recHint" hidden><b>Grabar y cronometrar:</b> pulsa al empezar la actividad y pide a la persona que diga cada cosa justo cuando la empieza («ahora reviso la orden», «ahora alisto los insumos»…). Al detener, la app arma los pasos y les pone el tiempo a cada uno.</p>
+      <div class="aviso" id="recHint" hidden><span><b>Cómo funciona:</b> pulsa el botón cuando la persona empiece la actividad. Ella dice en voz alta cada paso <u>justo al empezarlo</u> («ahora reviso la orden», «ahora alisto los insumos»…). Cada paso aparece a la derecha con su cronómetro. Al pulsar <b>Detener</b> se guardan los pasos con sus tiempos.</span></div>
+      <button type="button" class="bigmic rec" id="ppRec" hidden><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg><span>Dictar y cronometrar paso a paso</span></button>
+      <label class="camb">📷 Tomar foto mientras graba<input type="file" accept="image/*" capture="environment" multiple hidden data-cam="pp"></label>
+      
       <button type="button" class="bigmic" id="ppMic" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictar el proceso</span></button>
       <div><label for="narr">Lo que cuenta la persona (puedes escribir o corregir aquí)</label><textarea id="narr" placeholder="Ej. Primero reviso la orden médica en el sistema, luego alisto los insumos en la bandeja, me lavo las manos y entro a la cabina…"></textarea></div>
       <div class="row"><button type="button" id="ppBuild" style="background:#5021D5;color:#fff;border-color:#5021D5">Armar pasos</button><button type="button" id="ppAdd">+ Paso a mano</button></div>
@@ -344,7 +407,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
 .verdict.bad h2{color:var(--red)}
 .vtext{margin:10px 0 0;color:var(--mute);max-width:62ch}
 </style>
-<section class="band verdict"><div class="wrap">
+<section class="work band verdict"><div class="wrap">
   <div class="vgrid">
     <div><div class="lab" id="vLab">Resultado del cargo</div><h2 id="vTitle">Toma tiempos para ver el resultado</h2><div class="meter" id="meter"><i style="width:0"></i></div><p class="vtext" id="vText"></p></div>
     <div><div class="lab">Carga de trabajo al día</div><div class="num" id="vCarga">—</div></div>
@@ -370,7 +433,7 @@ td input{min-height:40px;width:100px;text-align:right}
 .msg{font-size:14px;color:var(--mute);min-height:1.5em;margin-top:8px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute)}.stack td:empty{display:none}td input{width:100%}}
 </style>
-<section class="band"><div class="wrap" style="background:light-dark(#ffffffd6,#15112bd6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:24px">
+<section class="work band"><div class="wrap" style="background:light-dark(#ffffffd6,#15112bd6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:18px;padding:24px">
   <div class="exp">
     <div><h2>Tiempo estándar por actividad</h2><p style="margin:6px 0 0;color:var(--mute)">Escribe cuántas veces al día se hace cada actividad. El estándar = promedio × (1 + suplemento).</p></div>
     <div class="row" style="flex:0 1 auto">
@@ -385,6 +448,8 @@ td input{min-height:40px;width:100px;text-align:right}
   </table></div>
   <div class="msg" id="msg"></div>
 </div></section>
+<section class="work band" ><div class="wrap card rolcta"><div style="flex:1 1 300px"><h2 style="font-size:22px">Ficha del rol</h2><p>Con las actividades, pasos y tiempos que mediste, arma la ficha oficial del rol (PL-GCMO-10) con fotos y descárgala en Excel.</p></div><button type="button" id="rolOpen">📄 Crear ROL de este cargo</button></div></section>
+
 
 <style>
 dialog{border:0;border-radius:16px;padding:22px;max-width:420px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
@@ -393,15 +458,15 @@ dialog::backdrop{background:#0008}
 <dialog id="dlg"><form method="dialog" id="dlgF">
   <h2 id="dlgT" style="font-size:22px;margin-bottom:12px"></h2>
   <div id="dlgIn"><label for="dlgV">Nombre</label><input id="dlgV" autocomplete="off"></div>
-  <div class="row" style="margin-top:16px"><button value="no" type="submit">Cancelar</button><button value="ok" type="submit" style="background:#5021D5;color:#fff;border-color:#5021D5">Aceptar</button></div>
+  <div class="row" style="margin-top:16px;flex-direction:row-reverse"><button value="ok" type="submit" id="dlgOk" style="background:#5021D5;color:#fff;border-color:#5021D5">Aceptar</button><button value="no" type="submit">Cancelar</button></div>
 </form></dialog>
 
 <script>
-/* ====== CONFIGURACIÓN: pega aquí los datos de tu proyecto de Firebase ====== */
+/* ====== CONFIGURACIÓN DE FIREBASE ====== */
 const FIREBASE_CONFIG={apiKey:"AIzaSyChbXKi4mJs-8ykevic4Al9MfjS9q7kGSY",authDomain:"midehomi.firebaseapp.com",projectId:"midehomi",storageBucket:"midehomi.firebasestorage.app",messagingSenderId:"722055306729",appId:"1:722055306729:web:5eda74e13886212bd5ff78"};
 /* Usuarios (de la app) que ven el Panel admin */
 const ADMINS=["mlasso"];
-/* ========================================================================== */
+/* ======================================= */
 
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
@@ -414,13 +479,12 @@ const hm=m=>{m=Math.round(m);return Math.floor(m/60)+' h '+String(m%60).padStart
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||uid();
 const ACTS=['Preparación de oncológicos','Nutrición parenteral','Antibióticos y mezclas IV','Validación farmacéutica de órdenes','Alistamiento de insumos','Limpieza y desinfección de cabina','Etiquetado, empaque y control de calidad','Entrega y dispensación'];
 const newCargo=(name,acts=[])=>({id:'c'+uid(),name,cfg:{jor:8,per:1,alm:60,brk:30,sup:12,otr:0},acts:acts.map(n=>({id:uid(),name:n,qty:0,t:[]}))});
-const newArea=(name,acts=[])=>{const c=newCargo('Cargo 1',acts);return{id:slug(name),name,cargos:[c],cc:c.id,upd:Date.now()}};
+const newArea=(name)=>({id:slug(name),name,cargos:[],cc:null,upd:Date.now()});
 let areas={};let cur='central-de-mezclas';let db=null;let curAct=null;
 let LS='tiempos-hosp-v1';let col=null;
 try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.areas){areas=s.areas;cur=s.cur||cur}}catch(e){}
-if(!Object.keys(areas).length){const a=newArea('Central de Mezclas',ACTS);areas[a.id]=a}
 if(!areas[cur])cur=Object.keys(areas)[0];
-const mig=a=>{if(a&&!a.cargos){a.cargos=[{id:'c'+uid(),name:'Cargo 1',cfg:a.cfg||{jor:8,per:1,alm:60,brk:30,sup:12,otr:0},acts:a.acts||[]}];delete a.cfg;delete a.acts}if(a&&!a.cargos.find(c=>c.id===a.cc))a.cc=a.cargos[0].id;return a};
+const mig=a=>{if(a&&!a.cargos){a.cargos=[{id:'c'+uid(),name:'Cargo 1',cfg:a.cfg||{jor:8,per:1,alm:60,brk:30,sup:12,otr:0},acts:a.acts||[]}];delete a.cfg;delete a.acts}if(a&&!a.cargos.find(c=>c.id===a.cc))a.cc=a.cargos[0]?a.cargos[0].id:null;return a};
 const AR=()=>mig(areas[cur]);const A=()=>{const a=AR();return a.cargos.find(c=>c.id===a.cc)};const AN=()=>AR().name+' · '+A().name;
 const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({areas,cur}))}catch(e){}};
 /* guardado compartido */
@@ -441,12 +505,12 @@ const toM=t=>{const[h,m]=String(t||'0:0').split(':');return(+h||0)*60+(+m||0)};
 const addH=(t,h)=>{let m=(toM(t)+Math.round(h*60))%1440;if(m<0)m+=1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 function avail(){const c=A().cfg;return Math.max(0,(+c.jor||0)*60-(+c.alm||0)-(+c.brk||0)-(+c.otr||0))}
 /* render */
-function renderAreas(){$('pills').innerHTML=Object.values(areas).map(a=>`<span class="pw${a.id===cur?' on':''}"><button type="button" role="tab" class="pill${a.id===cur?' on':''}" aria-selected="${a.id===cur}" data-area="${esc(a.id)}">${esc(a.name)}</button>${a.id===cur?`<button type="button" class="px" data-renarea="${esc(a.id)}" title="Renombrar" aria-label="Renombrar ${esc(a.name)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" class="px" data-delarea="${esc(a.id)}" title="Eliminar flujo" aria-label="Eliminar ${esc(a.name)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>`:''}</span>`).join('')+'<button type="button" class="pill add" id="addArea">+ Área</button>'}
+function renderAreas(){$('pills').innerHTML=Object.values(areas).map(a=>`<span class="pw${a.id===cur?' on':''}"><button type="button" role="tab" class="pill${a.id===cur?' on':''}" aria-selected="${a.id===cur}" data-area="${esc(a.id)}">${esc(a.name)}</button>${a.id===cur?`<button type="button" class="px" data-renarea="${esc(a.id)}" title="Renombrar" aria-label="Renombrar ${esc(a.name)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" class="px" data-delarea="${esc(a.id)}" title="Eliminar flujo" aria-label="Eliminar ${esc(a.name)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>`:''}</span>`).join('')+'<button type="button" class="pill add" id="addArea">+ Flujo</button>'}
 function renderCfg(){const c=A().cfg;if(!c.ing)c.ing='07:00';if(!c.sal)c.sal=addH(c.ing,+c.jor||0);for(const k of['ing','sal','jor','per','alm','brk','sup','otr']){const el=$('c_'+k);if(document.activeElement!==el)el.value=c[k]}
   const d=avail();$('avail').innerHTML=`Tiempo productivo por persona: <b>${esc(hm(d))}</b> (${esc(nf(d,0))} min) · Equipo: <b>${esc(hm(d*(+c.per||0)))}</b>`}
 function renderActSel(){const acts=A().acts;if(!acts.find(a=>a.id===curAct))curAct=acts[0]?.id||null;
   $('act').innerHTML=acts.length?acts.map(a=>`<option value="${esc(a.id)}"${a.id===curAct?' selected':''}>${esc(a.name)} (${a.t.length})</option>`).join(''):'<option value="">Agrega una actividad</option>'}
-function renderChips(){const a=A().acts.find(x=>x.id===curAct);
+function renderChips(){try{renderCamT()}catch(e){}const a=A().acts.find(x=>x.id===curAct);
   $('chips').innerHTML=!a||!a.t.length?'<span class="hint">Aún no hay tiempos. Pulsa Iniciar o escríbelos.</span>':a.t.map((x,i)=>`<span class="chip" title="${esc((x.pn?x.pn+' · ':'')+new Date(x.at).toLocaleString('es-CO'))}">${esc(nf(x.m))} min${x.pn?`<small style="opacity:.7">· ${esc(x.pn.split(' ')[0])}</small>`:''}<button type="button" data-rm="${i}" aria-label="Borrar toma ${i+1}">×</button></span>`).join('')}
 function renderTable(){const ar=A();let tot=0;
   $('tb').innerHTML=ar.acts.length?ar.acts.map(a=>{const s=stats(a);tot+=s.load;
@@ -471,7 +535,9 @@ function renderSteps(){const acts=A().acts;if(!acts.find(a=>a.id===ppId))ppId=cu
   $('obs').innerHTML=a&&a.obs?`<p class="obs">${esc(a.obs)}</p>`:'';
   if(a&&document.activeElement!==$('narr')&&!window.__dicOn)$('narr').value=a.narr||''}
 function renderPer(){const c=A();c.people=c.people||[];if(c.curP&&!c.people.includes(c.curP))c.curP='';$('midiendo').innerHTML=`Cargo: <b>${esc(c.name)}</b> · Persona: <b>${esc(c.curP||'Sin nombre')}</b>`;const ini=n=>n.split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();$('per').innerHTML=c.people.map(n=>`<button type="button" role="radio" aria-checked="${n===c.curP}" class="pc${n===c.curP?' on':''}" data-p="${esc(n)}"><span class="pa">${esc(ini(n))}</span>${esc(n)}</button>`).join('')+`<button type="button" class="pc add" id="addPer"><span class="pa">+</span>${c.people.length?'Agregar':'Agregar persona'}</button>`}
-function render(){renderPer();renderAreas();renderCargos();renderFlujo();renderCfg();renderActSel();renderChips();renderTable();renderList();renderSteps()}
+function stage(){const a=AR();return !a?'flujo':!a.cargos.length?'cargo':'ok'}
+function renderOnb(st){const a=AR();$('onbN1').className='os '+(st==='flujo'?'cur':'done');$('onbN2').className='os '+(st==='cargo'?'cur':'');$('onbT').textContent=st==='flujo'?'Empieza creando tu primer flujo':`Agrega el primer cargo de «${a.name}»`;$('onbP').textContent=st==='flujo'?'Un flujo es el proceso que vas a estudiar, por ejemplo «Admisión de urgencias» o «Facturación de laboratorio».':'Un cargo es el rol que vas a medir dentro del flujo, por ejemplo «Facturador» o «Auxiliar de admisiones». Luego agregas el nombre de la persona.';$('onbB').textContent=st==='flujo'?'+ Agregar flujo':'+ Agregar cargo'}
+function render(){renderAreas();const st=stage();document.querySelectorAll('.work').forEach(e=>e.hidden=st!=='ok');$('onb').hidden=st==='ok';if(st!=='ok'){renderOnb(st);return}renderPer();renderCargos();renderFlujo();renderCfg();renderActSel();renderChips();renderTable();renderList();renderSteps()}
 
 render();
 /* cronómetro */
@@ -499,7 +565,7 @@ for(const k of['ing','sal'])$('c_'+k).addEventListener('change',e=>{const c=A().
 $('tb').addEventListener('input',e=>{const id=e.target.dataset.qty;if(!id)return;A().acts.find(a=>a.id===id).qty=+e.target.value||0;persist(cur);const tot=A().acts.reduce((p,a)=>p+stats(a).load,0);renderVerdict(tot);const tr=e.target.closest('tr'),s=stats(A().acts.find(a=>a.id===id));tr.cells[6].textContent=s.load?hm(s.load):'—'});
 $('tb').addEventListener('change',()=>renderTable());
 /* diálogo */
-function ask(title,val,input=true){return new Promise(r=>{const d=$('dlg');$('dlgT').textContent=title;$('dlgIn').style.display=input?'':'none';$('dlgV').value=val||'';d.returnValue='';d.showModal();if(input)$('dlgV').focus();d.onclose=()=>r(d.returnValue==='ok'?(input?$('dlgV').value.trim():true):null)})}
+function ask(title,val,input=true){return new Promise(r=>{const d=$('dlg');$('dlgT').textContent=title;$('dlgIn').style.display=input?'':'none';$('dlgV').value=val||'';d.returnValue='';d.showModal();if(input)$('dlgV').focus();else $('dlgOk').focus();d.onclose=()=>r(d.returnValue==='ok'?(input?$('dlgV').value.trim():true):null)})}
 const actBtns=async e=>{const ar=A();
   if(e.target.dataset.del){const a=ar.acts.find(x=>x.id===e.target.dataset.del);if(!await ask(`¿Quitar «${a.name}» y sus ${a.t.length} tomas?`,'',false))return;const i=ar.acts.indexOf(a);ar.acts.splice(i,1);persist(cur);render();say(`«${a.name}» quitada`,()=>{ar.acts.splice(i,0,a);persist(cur);render()})}
   if(e.target.dataset.ren){const a=ar.acts.find(x=>x.id===e.target.dataset.ren);const n=await ask('Renombrar actividad',a.name);if(n){a.name=n;persist(cur);render()}}};
@@ -508,8 +574,8 @@ function addActs(txt){const ns=txt.split(/\s*(?:,|;|\n|\bcoma\b)\s*/i).map(x=>x.
 $('addAct').onsubmit=e=>{e.preventDefault();addActs($('newAct').value)};
 let dic=null,dBase='',dT='newAct';
 $('mic').onclick=()=>{if(!dic)return;if(dic.active()){dic.stop();return}dT='newAct';dBase=$('newAct').value;dic.start({language:'es'}).catch(err=>{if(err&&err.code==='unavailable')dic.start().catch(()=>{});else if(err&&err.code==='not_granted'){$('mic').hidden=true;$('micHint').hidden=true;say('El micrófono no está permitido; puedes escribir la actividad')}else if(err&&err.code!=='stopped')say('No se pudo iniciar el dictado; intenta de nuevo')})};
-$('pills').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='addArea')return addArea();if(b.dataset.renarea){const a=areas[b.dataset.renarea];const n=await ask('Renombrar flujo',a.name);if(n){a.name=n;persist(a.id);render()}return}if(b.dataset.delarea){const id=b.dataset.delarea,a=areas[id];mig(a);const al=a.cargos.flatMap(c=>c.acts),n=al.reduce((p,x)=>p+x.t.length,0);if(!await ask(`¿Eliminar el flujo «${a.name}»? Se borran sus ${a.cargos.length} cargo(s), ${al.length} actividades y ${n} tomas de tiempo.`,'',false))return;if(t0)stop(false);clearTimeout(q[id]);delete q[id];delete areas[id];if(!Object.keys(areas).length){const d=newArea('Central de Mezclas',ACTS);areas[d.id]=d;persist(d.id)}cur=Object.keys(areas)[0];curAct=null;saveLocal();render();if(col)try{await col.doc(id).delete()}catch(err){}say(`Flujo «${a.name}» eliminado`,()=>{areas[id]=a;cur=id;persist(id);render()});return}if(b.dataset.area&&b.dataset.area!==cur){if(t0)stop(false);cur=b.dataset.area;curAct=null;saveLocal();render()}};
-async function addArea(){const n=await ask('Nombre de la nueva área (ej. Urgencias, Farmacia)');if(!n)return;let a=newArea(n);while(areas[a.id])a.id+='-'+uid().slice(0,3);areas[a.id]=a;cur=a.id;curAct=null;persist(a.id);render()}
+$('pills').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='addArea')return addArea();if(b.dataset.renarea){const a=areas[b.dataset.renarea];const n=await ask('Renombrar flujo',a.name);if(n){a.name=n;persist(a.id);render()}return}if(b.dataset.delarea){const id=b.dataset.delarea,a=areas[id];mig(a);const al=a.cargos.flatMap(c=>c.acts),n=al.reduce((p,x)=>p+x.t.length,0);if(!await ask(`¿Eliminar el flujo «${a.name}»? Se borran sus ${a.cargos.length} cargo(s), ${al.length} actividades y ${n} tomas de tiempo.`,'',false))return;if(t0)stop(false);clearTimeout(q[id]);delete q[id];delete areas[id];cur=Object.keys(areas)[0];curAct=null;saveLocal();render();if(col)try{await col.doc(id).delete()}catch(err){}say(`Flujo «${a.name}» eliminado`,()=>{areas[id]=a;cur=id;persist(id);render()});return}if(b.dataset.area&&b.dataset.area!==cur){if(t0)stop(false);cur=b.dataset.area;curAct=null;saveLocal();render()}};
+async function addArea(){const n=await ask('Nombre del flujo (ej. Admisión de urgencias, Facturación de laboratorio)');if(!n)return;let a=newArea(n);while(areas[a.id])a.id+='-'+uid().slice(0,3);areas[a.id]=a;cur=a.id;curAct=null;persist(a.id);render()}
 /* paso a paso */
 let smp=null,ppCtl=null;
 const ppA=()=>A().acts.find(x=>x.id===ppId);
@@ -549,14 +615,15 @@ $('steps').onclick=async e=>{const b=e.target.closest('button');if(!b)return;con
 /* grabar y cronometrar */
 let rec=null,recIv=0,phS=null;
 const recBtn=()=>$('ppRec');
-function recLabel(){if(!rec)return;const s=(performance.now()-rec.t0)/1000;recBtn().querySelector('span').textContent=`Grabando ${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')} · Detener`}
+function recLabel(){if(!rec)return;const s=(performance.now()-rec.t0)/1000;recBtn().querySelector('span').textContent=`Grabando ${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')} · Detener`;liveSteps(s)}
+function liveSteps(now){if(!rec)return;const sg=rec.segs;const rows=sg.map((x,i)=>{const st=i===0?0:x.s,en=i<sg.length-1?sg[i+1].s:now;return `<li class="live${i===sg.length-1?' run':''}"><span class="n">${i+1}</span><div><div class="t">${esc(x.text)}</div></div><div class="tm" style="font-size:16px">${esc(mmss(Math.max(0,en-st)/60))}</div></li>`});$('steps').innerHTML=rows.length?rows.join(''):`<li style="display:block;color:var(--mute)">⏺ Grabando… cuando la persona diga el primer paso aparecerá aquí con su tiempo.</li>`;$('obs').innerHTML=''}
 $('ppRec').onclick=()=>{if(!dic)return;if(rec&&dic.active()){dic.stop();return}const a=ppA();if(!a){say('Primero agrega una actividad.');return}if(t0){say('Detén primero el cronómetro de arriba.');return}
   dT='rec';rec={t0:performance.now(),segs:[],aid:a.id};phS=null;dBase='';$('narr').value='';
   dic.start({language:'es'}).then(()=>{rec.t0=performance.now();recBtn().classList.add('on');recIv=setInterval(recLabel,250);recLabel()}).catch(err=>{rec=null;if(err&&err.code==='not_granted'){$('ppRec').hidden=true;$('ppMic').hidden=true}else if(err&&err.code!=='stopped')$('ppMsg').textContent='No se pudo iniciar la grabación; intenta de nuevo'})};
 const ts=s=>`[${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}]`;
 function recPartial(text){if(!rec)return;if(text&&phS==null)phS=(performance.now()-rec.t0)/1000;const base=rec.segs.map(x=>ts(x.s)+' '+x.text).join('\n');$('narr').value=(base+(text?'\n'+ts(phS||0)+' '+text:'')).trim()}
-function recFinal(text){if(!rec)return;const t=text.trim();if(!t)return;rec.segs.push({s:phS!=null?phS:(performance.now()-rec.t0)/1000,text:t});phS=null;recPartial('')}
-async function recEnd(){clearInterval(recIv);recBtn().classList.remove('on');recBtn().querySelector('span').textContent='Grabar y cronometrar';if(!rec)return;
+function recFinal(text){if(!rec)return;const t=text.trim();if(!t)return;rec.segs.push({s:phS!=null?phS:(performance.now()-rec.t0)/1000,text:t});phS=null;recPartial('');liveSteps((performance.now()-rec.t0)/1000)}
+async function recEnd(){clearInterval(recIv);recBtn().classList.remove('on');recBtn().querySelector('span').textContent='Dictar y cronometrar paso a paso';if(!rec)return;
   const r=rec;rec=null;const end=(performance.now()-r.t0)/1000;const a=A().acts.find(x=>x.id===r.aid);if(!a)return;
   a.narr=r.segs.map(x=>x.text).join(' ');persist(cur);
   if(!r.segs.length){$('ppMsg').textContent='No se escuchó nada. Intenta de nuevo hablando más cerca.';return}
@@ -592,10 +659,10 @@ function renderFlujo(){const a=AR(),box=$('flujo');if(a.cargos.length<2){box.hid
     const r=!L?'<span style="color:var(--mute)">Sin datos</span>':f>per?`<span class="warn">Falta${ex>1?'n':''} ${ex}</span>`:`<span class="okc">${per-f>=1?'Sobra '+nf(per-f,1):'Alcanza'}</span>`;
     return `<tr><td class="name">${esc(c.name)}</td><td class="n">${L?esc(hm(L)):'—'}</td><td class="n">${per}</td><td class="n">${L?esc(nf(f)):'—'}</td><td>${r}</td></tr>`}).join('')+`<tr style="font-weight:700"><td>Total del flujo</td><td class="n">${T?esc(hm(T)):'—'}</td><td class="n">${P}</td><td class="n">${T?esc(nf(N)):'—'}</td><td>${T?(Math.ceil(N-1e-9)>P?`<span class="warn">Faltan ${Math.ceil(N-1e-9)-P} en total</span>`:'<span class="okc">El flujo alcanza</span>'):''}</td></tr>`}
 $('cargos').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const a=AR();
-  if(b.id==='addCargo'){const n=await ask('Nombre del cargo (ej. Químico farmacéutico, Auxiliar)');if(!n)return;const c=newCargo(n);a.cargos.push(c);a.cc=c.id;curAct=null;ppId=null;persist(cur);render();return}
+  if(b.id==='addCargo'){addCargo();return}
   if(b.dataset.cargo&&b.dataset.cargo!==a.cc){if(t0)stop(false);a.cc=b.dataset.cargo;curAct=null;ppId=null;persist(cur);render();return}
   if(b.dataset.rencargo){const c=A();const n=await ask('Renombrar cargo',c.name);if(n){c.name=n;persist(cur);render()}return}
-  if(b.dataset.delcargo){const c=A(),n=c.acts.reduce((p,x)=>p+x.t.length,0);if(!await ask(`¿Eliminar el cargo «${c.name}»? Se borran sus ${c.acts.length} actividades y ${n} tomas.`,'',false))return;if(t0)stop(false);const i=a.cargos.indexOf(c);a.cargos.splice(i,1);if(!a.cargos.length)a.cargos.push(newCargo('Cargo 1'));a.cc=a.cargos[0].id;curAct=null;ppId=null;persist(cur);render();say(`Cargo «${c.name}» eliminado`,()=>{a.cargos.splice(i,0,c);a.cc=c.id;persist(cur);render()})}};
+  if(b.dataset.delcargo){const c=A(),n=c.acts.reduce((p,x)=>p+x.t.length,0);if(!await ask(`¿Eliminar el cargo «${c.name}»? Se borran sus ${c.acts.length} actividades y ${n} tomas.`,'',false))return;if(t0)stop(false);const i=a.cargos.indexOf(c);a.cargos.splice(i,1);a.cc=a.cargos[0]?a.cargos[0].id:null;curAct=null;ppId=null;persist(cur);render();say(`Cargo «${c.name}» eliminado`,()=>{a.cargos.splice(i,0,c);a.cc=c.id;persist(cur);render()})}};
 
 $('per').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='addPer')return addPer();const c=A();c.curP=c.curP===b.dataset.p?'':b.dataset.p;persist(cur);renderPer()};
 async function addPer(){const n=await ask('Nombre de la persona que hace la actividad');if(!n)return;const c=A();c.people=c.people||[];if(!c.people.includes(n))c.people.push(n);c.curP=n;persist(cur);renderPer()}
@@ -618,6 +685,122 @@ async function loadAdmin(){if(!db){$('admMsg').textContent='El panel necesita co
   catch(e){$('admMsg').textContent='No se pudo cargar el panel. Intenta «Actualizar».'}}
 $('admU').onclick=async e=>{const b=e.target.closest('[data-reset]');if(!b)return;const u=b.dataset.reset;const acc=await getAcc(u);if(!acc||!acc.email)return;if(!await ask(`¿Enviar a «${acc.name||u}» un correo para restablecer su contraseña?`,'',false))return;try{await auth.sendPasswordResetEmail(acc.email);say('Correo de restablecimiento enviado a '+acc.email)}catch(err){say('No se pudo enviar el correo')}};
 $('admBtn').onclick=()=>{$('adm').hidden=false;loadAdmin()};$('admX').onclick=()=>{$('adm').hidden=true};$('admRef').onclick=loadAdmin;
+
+async function addCargo(){const a=AR();if(!a)return;const n=await ask('Nombre del cargo (ej. Facturador, Auxiliar de admisiones)');if(!n)return;const c=newCargo(n);a.cargos.push(c);a.cc=c.id;curAct=null;ppId=null;persist(cur);render();const p=await ask(`Nombre de la persona que tiene el rol «${n}» (puedes agregarla después)`);if(p){c.people=[p];c.curP=p;persist(cur);render()}}
+$('onbB').onclick=()=>stage()==='flujo'?addArea():addCargo();
+
+
+/* armado local de pasos */
+const FILL=/(^|\s)(e+h+|e+m+|este|pues|o sea|bueno|digamos|como que)(?=[\s,.]|$)/gi;
+const capz=x=>x.charAt(0).toUpperCase()+x.slice(1);
+function cleanPhrase(p){return p.replace(FILL,' ').replace(/^[\s,]*(y\s+|que\s+)?(luego|después|despues|entonces|posteriormente|finalmente|por último|ahora|primero|segundo|tercero|enseguida|a continuación)?[\s,]*/i,'').replace(/\s+/g,' ').replace(/[.,;\s]+$/,'').trim()}
+function localSteps(txt){const parts=txt.split(/[.;\n!?]+|,?\s+(?=(?:y\s+)?(?:luego|después|despues|entonces|posteriormente|finalmente|por último|ahora|enseguida|a continuación)\b)/i).map(cleanPhrase).filter(x=>x.split(' ').length>=2);
+  const out=[];for(const p of parts){const w=p.split(' ');const nombre=capz(w.slice(0,8).join(' '));if(out.length&&out[out.length-1].nombre.toLowerCase()===nombre.toLowerCase())continue;out.push({nombre,detalle:w.length>8?capz(p):''})}return out.slice(0,20)}
+
+/* ===== Módulo ROL ===== */
+const SYMS=[['q','Riesgo de calidad'],['col','Seguridad del colaborador'],['op','Operación crítica'],['cli','Seguridad del cliente'],['exp','Experiencia al cliente']];
+const STD={name:'Promover las buenas prácticas y adherencia en actividades transversales',sym:['q'],per:'Diaria',app:'SGI-Almera',tipo:'Operativa',
+ como:'A. Participar activamente en las acciones de formación continua, entrenamiento y reinducción relacionadas promovidas desde talento humano y los líderes de flujos core y/o flujos específicos al que sea convocado, con el fin de generar cultura organizacional a través de la gestión del cambio. Ejemplo: seguridad del paciente, humanización, transformación cultural, entre otros.\nB. Identificar barreras de seguridad del paciente que representen riesgos para el cliente desde cada rol y reportarlo en el Sistema de Gestión Integrado (SGI-ALMERA), con el fin de minimizar la materialización de potenciales riesgos, a través de los programas de vigilancia activa.\nC. Aplicar las barreras para mitigar la ocurrencia de sucesos de seguridad frente a las infecciones, flebitis, sangrado/reacción transfusional, paciente quirúrgico, alergias, lesiones de piel, fugas y caídas, a través de la implementación y seguimiento a las medidas de bioseguridad, seguimiento a lavado de manos, entre otros.\nD. Participar de las actividades o estrategias de adherencia con el fin de minimizar los eventos de seguridad, fomentar el autorreporte de los sucesos de seguridad e implementar las medidas de prevención, en conjunto con el Coordinador(a) de Seguridad del Paciente y el Líder del Flujo Core y/o Flujo Específico.\nE. Reportar en el Sistema de Gestión Integrado (SGI-ALMERA) los sucesos de seguridad.\nF. Participar de los análisis de los eventos de seguridad del paciente, liderados por el Coordinador(a) de Seguridad del Paciente, y de todos los involucrados en el evento.\nG. Participar de la formación en el uso adecuado de los equipos y dispositivos médicos con el fin de reducir el riesgo de generar sucesos de seguridad asociados a su uso.\nNota: para todo lo referente a barreras y sucesos de seguridad, seguir siempre los lineamientos del documento PG-GCSP-01 Programa de seguridad del paciente "HOMI Seguro".',
+ imp:'Sucesos de seguridad del paciente no identificados ni reportados (Coordinador(a) de Seguridad del Paciente)',cap:'N/A',tiempo:'2 horas aprox.',ind:'',fotos:['std1.jpg','std2.jpg','std3.jpg']};
+const OPT={per:['Diaria','Semanal','Quincenal','Mensual','Anual','A demanda'],tipo:['Operativa','Táctica','Estratégica'],niv:['Bachiller','Técnico','Tecnólogo','Profesional','Especialización','Maestría'],
+ req:['Cursando 1er Semestre','Cursando 2do a 5to Semestre','Cursando 6 a 10 Semestre','Materias terminadas, pendiente grado','Graduado o Titulado'],ftipo:['Curso','Taller','Seminario','Diplomado','Certificación'],
+ fesp:['Requerido','Opcional'],freq:['Iniciando conocimiento','Conocimiento básico','Conocimiento medio','Conocimiento alto','Conocimiento muy alto'],exp:['12 Meses','24 Meses','36 Meses','48 Meses','Mayor a 48 meses'],
+ comp:['Alto (71-100)','Medio (41-70)','Bajo (0-40)'],val:['Alto (7-10)','Medio (4-7)'],si:['SI','NO'],sst:['Alto','Medio','Bajo']};
+const COMP=['Relacionamiento','Comunicación','Orientación al resultado','Estrategia','Líderazgo'],VAL=['Los niños y sus familias son lo primero','Buscamos mejores formas de hacer las cosas','Logramos los resultados'];
+const RESP1=['Perdida o daño por manipulación de activos fijos','Descuento financieros','Exceso de consumo de servicios','Sanciones tributarias por incumplimiento de actividades','Perdida o daño de insumos asistenciales o administrativos','Valores asegurados'],RESP2=['Firma de paz y salvos','Glosas','Manejo de contratos y extramurales','Entrega de información errada','Otros'];
+const SST=['Procurar el cuidado integral de su salud','Suministrar información clara, veraz y completa sobre su estado de salud','Cumplir las normas, reglamentos e instrucciones del SG-SST de la empresa','Utilizar de manera adecuada los elementos de protección personal que le sean entregados según el riesgo al cual estén expuestos','Participar en las actividades de capacitación en SST definidas en el plan de capacitación del SG-SST','Participar y contribuir al cumplimiento de los objetivos del SG-SST','Informar oportunamente al encargado del SG-SST o jefe inmediato, acerca de los peligros y riesgos latentes en su sitio de trabajo','Informar inmediatamente sufra un accidente de trabajo con el fin de seguir con el procedimiento respectivo'];
+const R=()=>{const c=A();c.rol=c.rol||{};return c.rol};
+const gv=(o,k)=>k.split('.').reduce((p,x)=>p==null?undefined:p[x],o);
+function sv(o,k,v){const ps=k.split('.');let p=o;for(let i=0;i<ps.length-1;i++){p=p[ps[i]]=p[ps[i]]||(/^\d+$/.test(ps[i+1])?[]:{})}p[ps[ps.length-1]]=v}
+const fi=(k,l,ph='',w='')=>`<div class="${w}"><label>${esc(l)}</label><input data-r="${k}" value="${esc(gv(R(),k)??'')}" placeholder="${esc(ph)}"></div>`;
+const ft=(k,l,ph='')=>`<div class="w"><label>${esc(l)}</label><textarea data-r="${k}" placeholder="${esc(ph)}">${esc(gv(R(),k)??'')}</textarea></div>`;
+const fs=(k,l,o)=>`<div><label>${esc(l)}</label><select data-r="${k}"><option value=""></option>${OPT[o].map(x=>`<option${gv(R(),k)===x?' selected':''}>${esc(x)}</option>`).join('')}</select></div>`;
+const sec=(t,body,open)=>`<details class="rsec card"${open?' open':''}><summary>${t}</summary>${body}</details>`;
+function actStd(a){const s=stats(a);return s.n?`Tiempo estándar => ${mmss(s.std)} min`:''}
+function actCap(a){const s=stats(a);if(!s.n)return'';const q=+a.qty||0,h=s.std?60/s.std:0;return[q?`${q} por día`:'',h?`${nf(h,1)} por hora`:''].filter(Boolean).join('\n')}
+function actComo(a){return(a.steps||[]).map((p,i)=>`${String.fromCharCode(65+i)}. ${p.name}${p.desc&&p.desc!==p.name?': '+p.desc:''}`).join('\n')}
+const FOT={};
+const fcol=()=>db&&uname?db.collection('trabajo/'+uname+'/fotos'):null;
+async function fotoGet(id){if(FOT[id])return FOT[id];if(/\.jpg$/.test(id))return id;try{const v=localStorage.getItem('foto-'+id);if(v)return FOT[id]=v}catch(e){}const c=fcol();if(c){try{const d=await c.doc(id).get();if(d.exists)return FOT[id]=d.data().d}catch(e){}}return null}
+function shrink(file){return new Promise((ok,ko)=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(im.src);ok(cv.toDataURL('image/jpeg',.72))};im.onerror=ko;im.src=URL.createObjectURL(file)})}
+async function fotoAdd(file){const d=await shrink(file),id=uid()+uid();FOT[id]=d;try{localStorage.setItem('foto-'+id,d)}catch(e){}const c=fcol();if(c){try{await c.doc(id).set({d,at:Date.now()})}catch(e){say('La foto quedó solo en este equipo (no se pudo subir a la nube)')}}return id}
+function renderRol(){const c=A(),r=R();if(r.flujoEsp==null)r.flujoEsp=AR().name;if(r.cargo==null)r.cargo=c.name;if(r.rolName==null)r.rolName=c.name;
+  $('rolT').textContent='Ficha del rol · '+c.name;
+  const acts=c.acts.map((a,i)=>{a.rol=a.rol||{};const k=`acts.${a.id}`;const ar=a.rol;const sy=ar.sym||[];
+    const st=stats(a);return `<div class="ract"><h3><span>${i+1}</span>${esc(a.name)}</h3><p class="rsum">✔ Creada automáticamente · ${(a.steps||[]).length} pasos · ${st.n?esc(actStd(a)):"sin tiempos aún"}${a.qty?" · "+esc(a.qty)+" por día":""}</p><div><label>Fotos de la actividad</label><div class="fotos" data-fotos="${esc(a.id)}">${(ar.fotos||[]).map(f=>`<div class="ft"><img data-fid="${esc(f)}" alt=""><button type="button" data-rmf="${esc(a.id)}|${esc(f)}" aria-label="Quitar foto">✕</button></div>`).join('')}<label class="addf">📷 Tomar / subir fotos<input type="file" accept="image/*" capture="environment" multiple hidden data-addf="${esc(a.id)}"></label></div></div><details class="rdet"><summary>Completar símbolos, periodicidad, impacto… (opcional)</summary><div class="rg">
+      <div class="w"><label>Símbolos de factores críticos</label><div class="syms">${SYMS.map(([s,l])=>`<label><input type="checkbox" data-sym="${esc(a.id)}" value="${s}"${sy.includes(s)?' checked':''}>${l}</label>`).join('')}</div></div>
+      <div><label>Periodicidad</label><select data-a="${esc(a.id)}" data-f="per"><option value=""></option>${OPT.per.map(x=>`<option${ar.per===x?' selected':''}>${x}</option>`).join('')}</select></div>
+      <div><label>Aplicativo</label><input data-a="${esc(a.id)}" data-f="app" value="${esc(ar.app||'')}" placeholder="Ej. Indigo, Almera, N/A"></div>
+      <div><label>Tipo de actividad</label><select data-a="${esc(a.id)}" data-f="tipo"><option value=""></option>${OPT.tipo.map(x=>`<option${ar.tipo===x?' selected':''}>${x}</option>`).join('')}</select></div>
+      <div class="w"><label>¿Cómo? (descripción) — se arma con los pasos medidos; puedes editarlo</label><textarea data-a="${esc(a.id)}" data-f="como">${esc(ar.como??actComo(a))}</textarea></div>
+      <div class="w"><label>Impacto / rol impactado</label><input data-a="${esc(a.id)}" data-f="imp" value="${esc(ar.imp||'')}" placeholder="Sustantivo negativo + área + consecuencia (Rol impactado)"></div>
+      <div><label>Capacidad</label><textarea style="min-height:60px" data-a="${esc(a.id)}" data-f="cap" placeholder="${esc(actCap(a))}">${esc(ar.cap||'')}</textarea></div>
+      <div><label>Tiempo</label><input data-a="${esc(a.id)}" data-f="tiempo" value="${esc(ar.tiempo||'')}" placeholder="${esc(actStd(a)||'Ej. 5 min')}"></div>
+      <div><label>Indicador compartido</label><input data-a="${esc(a.id)}" data-f="ind" value="${esc(ar.ind||'')}" placeholder="(ID - 1011) Oportunidad…"></div>
+      
+    </div></details></div>`}).join('')+`<div class="ract std"><h3><span>${c.acts.length+1}</span>${esc(STD.name)}</h3><p class="rhint">Actividad institucional que va en todos los roles, con su descripción, impacto y las 3 imágenes de seguridad del paciente.</p><div class="fotos">${STD.fotos.map(f=>`<div class="ft"><img src="${f}" alt=""></div>`).join('')}</div></div>`;
+  $('rolBody').innerHTML=
+   sec('1. Descripción del rol',`<div class="rg">${fi('gerencia','Gerencia / Área','Ej. Gerencia de operaciones asistenciales')}${fi('flujoCore','Flujo core / transversal','Ej. Atención integral')}${fi('flujoEsp','Flujo específico')}${fi('cargo','Nombre del cargo')}${fi('rolName','Nombre del rol')}${ft('objetivo','Objetivo del rol','¿Cuál es la razón de ser de este rol en HOMI?')}</div>`,true)+
+   sec('2. Actividades del rol',(c.acts.length?'':'<p class="rhint">Este cargo aún no tiene actividades. Agrégalas en la app; aquí aparecen solas.</p>')+acts,true)+
+   sec('Control de versión',`<div class="rg3">${fi('ver','Versión')}${fi('verFecha','Fecha')}${fi('verDesc','Descripción de los cambios')}${fi('elab','Elaborado por (nombre)')}${fi('rev','Revisado por (nombre)')}${fi('apr','Aprobado por (nombre)')}${fi('elabC','Cargo de quien elabora')}${fi('revC','Cargo de quien revisa')}${fi('aprC','Cargo de quien aprueba')}</div>`,true);
+  document.querySelectorAll('#rolBody img[data-fid]').forEach(async im=>{im.src=await fotoGet(im.dataset.fid)||''})}
+let rolT=0;const rolSave=()=>{clearTimeout(rolT);rolT=setTimeout(()=>persist(cur),600)};
+$('rolBody').addEventListener('input',e=>{const t=e.target,a=t.dataset.a?A().acts.find(x=>x.id===t.dataset.a):null;
+  if(t.dataset.r){sv(R(),t.dataset.r,t.value);rolSave()}else if(a&&t.dataset.f){a.rol=a.rol||{};a.rol[t.dataset.f]=t.value;rolSave()}});
+$('rolBody').addEventListener('change',async e=>{const t=e.target;
+  if(t.dataset.sym){const a=A().acts.find(x=>x.id===t.dataset.sym);a.rol=a.rol||{};const s=new Set(a.rol.sym||[]);t.checked?s.add(t.value):s.delete(t.value);a.rol.sym=[...s];rolSave()}
+  if(t.dataset.r||t.dataset.f){t.dispatchEvent(new Event('input',{bubbles:true}))}
+  if(t.dataset.addf){const a=A().acts.find(x=>x.id===t.dataset.addf);a.rol=a.rol||{};a.rol.fotos=a.rol.fotos||[];say('Subiendo fotos…');for(const f of t.files){try{a.rol.fotos.push(await fotoAdd(f))}catch(err){say('No se pudo leer una de las fotos')}}persist(cur);renderRol();say('Fotos agregadas')}});
+$('rolBody').addEventListener('click',e=>{const b=e.target.closest('[data-rmf]');if(!b)return;const[aid,f]=b.dataset.rmf.split('|');const a=A().acts.find(x=>x.id===aid);a.rol.fotos=a.rol.fotos.filter(x=>x!==f);persist(cur);renderRol()});
+function openRol(){if(stage()!=='ok')return;renderRol();$('rolv').hidden=false;$('rolBar').hidden=false;$('rolv').scrollTop=0}
+$('rolOpen').onclick=openRol;$('rolX').onclick=()=>{$('rolv').hidden=true;$('rolBar').hidden=true;render()};
+/* Excel del rol */
+const b64=d=>d.split(',')[1];
+async function toB64(src){if(src.startsWith('data:'))return src;const r=await fetch(src);const bl=await r.blob();return await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(bl)})}
+const dims=src=>new Promise(ok=>{const im=new Image();im.onload=()=>ok([im.naturalWidth,im.naturalHeight]);im.onerror=()=>ok([4,3]);im.src=src});
+function greenCross(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#21a038';g.fillRect(22,6,20,52);g.fillRect(6,22,52,20);return c.toDataURL('image/png')}
+function insertRows(ws,at,n){if(n<=0)return;const ms=Object.values(ws._merges).map(m=>m.model||m).filter(m=>m&&m.top>=at);
+  for(const m of ms)ws.unMergeCells(m.top,m.left,m.bottom,m.right);
+  ws.spliceRows(at,0,...Array.from({length:n},()=>[]));
+  for(const m of ms)ws.mergeCells(m.top+n,m.left,m.bottom+n,m.right);
+  for(const im of ws.getImages()){const tl=im.range.tl,br=im.range.br;if(tl&&tl.nativeRow>=at-1){tl.nativeRow+=n;if(br)br.nativeRow+=n}}
+  try{const dv=ws.dataValidations.model,nd={};for(const k in dv){nd[k.replace(/([A-Z]+)(\d+)/g,(x,c,r)=>c+(+r>=at?+r+n:r))]=dv[k]}ws.dataValidations.model=nd}catch(e){}
+  const src=ws.getRow(at-1);for(let i=0;i<n;i++){const r=ws.getRow(at+i);r.height=src.height;for(let c=1;c<=21;c++)r.getCell(c).style=JSON.parse(JSON.stringify(src.getCell(c).style||{}))}
+  for(let i=0;i<n;i++){const r=at+i;for(const[a,b]of[[3,4],[5,7],[11,14],[16,17]])ws.mergeCells(r,a,r,b)}}
+async function buildRol(){await loadXL();const c=A(),r=R();const tb=Uint8Array.from(atob((await (await fetch('plantilla_rol.txt')).text()).trim()),c=>c.charCodeAt(0)).buffer;const wb=new ExcelJS.Workbook();await wb.xlsx.load(tb);const ws=wb.getWorksheet('PERFIL Y ROL');
+  const symId={};for(const im of ws.getImages()){if(im.range.tl.nativeRow===11){const m={10:'q',13:'col',15:'op',19:'exp'}[im.range.tl.nativeCol];if(m)symId[m]=im.imageId}}
+  symId.cli=wb.addImage({base64:b64(greenCross()),extension:'png'});
+  const L=c.acts.map(a=>{const ar=a.rol||{};return{name:a.name,sym:ar.sym||[],per:ar.per||'',app:ar.app||'',tipo:ar.tipo||'',como:ar.como??actComo(a),imp:ar.imp||'',cap:ar.cap||actCap(a),tiempo:ar.tiempo||actStd(a),ind:ar.ind||'',fotos:ar.fotos||[]}});L.push(STD);
+  const ex=Math.max(0,L.length-5);insertRows(ws,21,ex);const o=x=>x>=21?x+ex:x;
+  const put=(addr,v)=>{const m=addr.match(/([A-Z]+)(\d+)/);const cell=ws.getCell(m[1]+o(+m[2]));cell.value=v==null?'':v};
+  put('E8',r.gerencia);put('L8',r.flujoCore);put('P8',r.flujoEsp);put('E9',r.cargo);put('P9',r.rolName);put('B12',r.objetivo);
+  for(let i=0;i<L.length;i++){const a=L[i],row=16+i;const set=(col,v)=>{const cl=ws.getCell(col+row);cl.value=v||'';cl.alignment={...(cl.alignment||{}),wrapText:true,shrinkToFit:false,vertical:'middle',horizontal:col==='K'?'left':'center'}};
+    set('B',String(i+1));if(a===STD){}set('C',a.name);set('H',a.per);set('I',a.app);set('J',a.tipo);set('K',a.como);set('O',a.imp);set('R',a.cap);set('S',a.tiempo);set('T',a.ind);
+    a.sym.forEach((s,k)=>{if(symId[s]!=null)ws.addImage(symId[s],{tl:{col:4.1+(k%2)*1.05,row:row-1+0.3+Math.floor(k/2)*0.16},ext:{width:46,height:36},editAs:'oneCell'})});
+    if(a===STD){ws.getRow(row).height=690;}const RH=(ws.getRow(row).height||261)*96/72;const fs=a.fotos.slice(0,3);const slot=(RH-12)/Math.max(1,fs.length);for(let k=0;k<fs.length;k++){const src=await fotoGet(fs[k]);if(!src)continue;const d=await toB64(src);const[w,h]=await dims(d);let ww=188,bh=ww*h/w;if(bh>slot-6){bh=slot-6;ww=bh*w/h}const id=wb.addImage({base64:b64(d),extension:/png/.test(d.slice(0,30))?'png':'jpeg'});ws.addImage(id,{tl:{col:15.05,row:row-1+(6+k*slot)/RH},ext:{width:ww,height:bh},editAs:'oneCell'})}}
+  for(let rr=16+L.length;rr<=20;rr++)ws.getRow(rr).hidden=true;
+  {const sr=16+L.length-1,kc=ws.getCell('K'+sr);kc.alignment={...(kc.alignment||{}),vertical:'top',wrapText:true,shrinkToFit:false}}
+  const g=(k)=>gv(r,k)||'';
+  put('E24',r.liderF);put('M24',r.liderT);for(let i=0;i<4;i++){put('B'+(27+i),g(`cargoF.${i}.rol`));put('K'+(27+i),+g(`cargoF.${i}.n`)||null);put('M'+(27+i),g(`cargoT.${i}.rol`));put('S'+(27+i),+g(`cargoT.${i}.n`)||null)}
+  ws.getCell('S'+o(24)).value={formula:`SUM(K${o(27)}:L${o(30)})+SUM(S${o(27)}:T${o(30)})`};
+  for(let i=0;i<2;i++){put('B'+(37+i),g(`edu.${i}.nivel`));put('E'+(37+i),g(`edu.${i}.titulo`));put('J'+(37+i),g(`edu.${i}.req`));put('L'+(37+i),g(`for.${i}.tipo`));put('M'+(37+i),g(`for.${i}.titulo`));put('Q'+(37+i),g(`for.${i}.esp`));put('S'+(37+i),g(`for.${i}.req`));put('B'+(46+i),g(`exp.${i}.tipo`));put('O'+(46+i),g(`exp.${i}.tiempo`))}
+  put('K41',r.habil);COMP.forEach((x,i)=>put('I'+(52+i),g(`comp.${i}`)));VAL.forEach((x,i)=>put('P'+(52+i),g(`val.${i}`)));
+  RESP1.forEach((x,i)=>put('K'+(63+i),g(`r1.${i}`)));RESP2.forEach((x,i)=>put('R'+(63+i),g(`r2.${i}`)));SST.forEach((x,i)=>put('O'+(74+i),g(`sst.${i}`)));
+  put('B85',g('ent.0'));put('H85',g('ent.1'));put('K85',g('ent.2'));put('Q85',g('ent.3'));
+  put('B88','NOMBRE DEL COLABORADOR: '+g('firmaCol'));put('M88','NOMBRE LÍDER FUNCIONAL: '+g('firmaLid'));put('K89',g('fecha'));put('R89',g('fecha'));
+  put('B91',g('ver'));put('E91',g('verFecha'));put('I91',g('verDesc'));const nc=(n,c)=>[g(n),g(c)].filter(Boolean).join('\n');put('M91',nc('elab','elabC'));put('O91',nc('rev','revC'));put('R91',nc('apr','aprC'));
+  try{ws.pageSetup.printArea=`A1:U${95+ex}`}catch(e){}
+  try{const cc=wb.getWorksheet('CONTROL DE CAMBIOS');if(cc)for(let rr=3;rr<=cc.rowCount;rr++)cc.getRow(rr).eachCell({includeEmpty:false},cl=>{if(!cl.isMerged||cl.master===cl)cl.value=null})}catch(e){}
+  for(const col of['M','O','R']){const cl=ws.getCell(col+o(91));cl.alignment={...(cl.alignment||{}),wrapText:true,vertical:'middle',horizontal:'center'}}
+  return await wb.xlsx.writeBuffer()}
+$('rolDl').onclick=async()=>{const b=$('rolDl');b.disabled=true;b.textContent='Preparando el rol…';try{const buf=await buildRol();const r=R();const name=`ROL_${slug(r.rolName||A().name)}_${new Date().toLocaleDateString('es-CO').replace(/\//g,'-')}.xlsx`;if(dl){await dl.save({filename:name,data:new Blob([buf])});say('Rol descargado: '+name)}else say('La descarga no está disponible en esta vista')}catch(e){console.error(e);if(!e||e.code!=='declined')say('No se pudo generar el rol. Intenta de nuevo.')}b.disabled=false;b.textContent='⬇ Descargar ROL'};
+
+
+/* fotos desde el cronómetro */
+async function camAdd(aid,files){const a=A().acts.find(x=>x.id===aid);if(!a){say('Primero agrega una actividad.');return}a.rol=a.rol||{};a.rol.fotos=a.rol.fotos||[];say('Guardando foto…');for(const f of files){try{a.rol.fotos.push(await fotoAdd(f))}catch(e){say('No se pudo leer la foto')}}persist(cur);renderCamT();say(`📷 Foto guardada en «${a.name}» (${a.rol.fotos.length})`)}
+function renderCamT(){const a=A()&&A().acts.find(x=>x.id===curAct);const fs=(a&&a.rol&&a.rol.fotos)||[];$('camT').innerHTML=fs.slice(-6).map(f=>`<img data-fid="${esc(f)}" alt="">`).join('');$('camT').querySelectorAll('img').forEach(async im=>{im.src=await fotoGet(im.dataset.fid)||''})}
+$('camI').addEventListener('change',e=>{camAdd(curAct,[...e.target.files]);e.target.value=''});
+document.querySelector('[data-cam=pp]').addEventListener('change',e=>{camAdd(ppId||curAct,[...e.target.files]);e.target.value=''});
 /* mensajes */
 let mt;function say(t,undo){const m=$('msg');m.innerHTML=esc(t)+(undo?' <button type="button" class="del" id="undo">Deshacer</button>':'');if(undo)$('undo').onclick=()=>{undo();m.textContent='Deshecho'};clearTimeout(mt);mt=setTimeout(()=>m.textContent='',8000);const f=$('msg2');}
 /* exportar */
@@ -687,7 +870,7 @@ $('xCopy').onclick=async()=>{try{await navigator.clipboard.writeText(csvResumen(
 let readyRes,me=null,usr=null;const ready=new Promise(r=>readyRes=r);setTimeout(()=>readyRes(),12000);
 /* Firebase, voz y descargas */
 let auth=null;
-function initFB(){try{if(!window.firebase||!FIREBASE_CONFIG.apiKey||false)return null;firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();return firebase.firestore()}catch(e){return null}}
+function initFB(){try{if(!window.firebase)return null;firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();return firebase.firestore()}catch(e){return null}}
 const DL={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return{status:'saved'}}};
 function makeDic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let r=null,st='idle',stopReq=false,reason='stopped';const hP=[],hF=[],hS=[];
   const emit=(s,re)=>{st=s;hS.slice().forEach(f=>f(re?{state:s,reason:re}:{state:s}))};
@@ -699,49 +882,48 @@ function makeDic(){const SR=window.SpeechRecognition||window.webkitSpeechRecogni
       r.onend=()=>{if(!stopReq&&st==='listening'){try{r.start();return}catch(x){}}emit('idle',reason)};
       emit('starting');try{r.start()}catch(x){emit('idle','upstream_error');ko({code:'upstream_error'})}})},
     stop(){return new Promise(res=>{if(!r||st==='idle'){res();return}stopReq=true;const h=x=>{if(x.state==='idle')res()};hS.push(h);r.stop()})}}}
-/* armado local de pasos */
-const FILL=/(^|\s)(e+h+|e+m+|este|pues|o sea|bueno|digamos|como que)(?=[\s,.]|$)/gi;
-const capz=x=>x.charAt(0).toUpperCase()+x.slice(1);
-function cleanPhrase(p){return p.replace(FILL,' ').replace(/^[\s,]*(y\s+|que\s+)?(luego|después|despues|entonces|posteriormente|finalmente|por último|ahora|primero|segundo|tercero|enseguida|a continuación)?[\s,]*/i,'').replace(/\s+/g,' ').replace(/[.,;\s]+$/,'').trim()}
-function localSteps(txt){const parts=txt.split(/[.;\n!?]+|,?\s+(?=(?:y\s+)?(?:luego|después|despues|entonces|posteriormente|finalmente|por último|ahora|enseguida|a continuación)\b)/i).map(cleanPhrase).filter(x=>x.split(' ').length>=2);
-  const out=[];for(const p of parts){const w=p.split(' ');const nombre=capz(w.slice(0,8).join(' '));if(out.length&&out[out.length-1].nombre.toLowerCase()===nombre.toLowerCase())continue;out.push({nombre,detalle:w.length>8?capz(p):''})}return out.slice(0,20)}
 
 (async()=>{try{await 0;dl=DL;dic=makeDic();if(dic){$('mic').hidden=false;$('micHint').hidden=false;$('ppMic').hidden=false;$('ppRec').hidden=false;$('recHint').hidden=false;dic.onPartial(({text})=>{if(dT==='rec')return recPartial(text);if(text)$(dT).value=(dBase+' '+text).trim()});dic.onFinal(({text})=>{if(dT==='rec')return recFinal(text);dBase=(dBase+text).trim();$(dT).value=dBase});dic.onState(({state,reason})=>{const on=state!=='idle';window.__dicOn=on;if(dT==='rec'){if(state==='idle')recEnd()}else if(dT==='narr'){$('ppMic').classList.toggle('on',on);$('ppMic').querySelector('span').textContent=on?'Detener y armar pasos':'Dictar el proceso'}else{$('mic').classList.toggle('on',on);$('mic').querySelector('span').textContent=on?'Detener':'Dictar'}if(state==='idle'){if(reason==='not_granted'||reason==='unavailable'){$('mic').hidden=true;$('micHint').hidden=true;$('ppMic').hidden=true;$('ppRec').hidden=true}else if(dT==='rec'){}else if(dT==='narr'){saveNarr();if($('narr').value.trim().length>15)build()}else if($('newAct').value.trim())addActs($('newAct').value)}})}  db=initFB();
   lgStat(db?true:null);readyRes();if(auth)auth.onAuthStateChanged(async us=>{if(!us||creating||uname)return;const a=await userByUid(us.uid);if(a)enter(a.u,a.name,false)});}catch(e){lgStat(null);readyRes()}})();
-function lgStat(cw){const el=$('lgSt');if(!db){el.className='lgst bad';el.textContent='La app aún no está conectada a la base de datos (falta configurar Firebase).';return}if(cw===false){el.className='lgst bad';el.textContent='Su cuenta de Claude solo puede ver la app, no guardar. Pida a la administradora acceso de Colaborador.';return}el.className='lgst ok';el.textContent='Conectado a la nube'}
+function lgStat(cw){const el=$('lgSt');if(!db){el.className='lgst bad';el.textContent='No se pudo conectar con la base de datos. Revise su internet y recargue la página.';return}if(cw===false){el.className='lgst bad';el.textContent='Su cuenta de Claude solo puede ver la app, no guardar. Pida a la administradora acceso de Colaborador.';return}el.className='lgst ok';el.textContent='Conectado a la nube'}
 /* usuarios (Firebase Auth) */
 const isMail=v=>/@/.test(v);
 async function getAcc(u){if(!db)return null;try{const d=await db.doc('cuentas/'+u).get();return d.exists?d.data():null}catch(e){return null}}
 async function putAcc(u,o){await db.doc('cuentas/'+u).set(o,{merge:true})}
 async function mailOf(v){if(isMail(v))return v.toLowerCase();const d=await db.doc('alias/'+v).get();return d.exists?d.data().email:null}
+const clw=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z\s]/g,'').split(/\s+/).filter(Boolean);
+function sugUser(){const n=clw($('lgN').value),a=clw($('lgA').value);return((n[0]?n[0][0]:'')+(a[0]||'')).slice(0,30)}
 let mode='in';
 function setMode(m){mode=m;const c=m==='new',f=m==='forgot';$('lgOk').textContent='';$('lgE').textContent='';
   $('lgP').parentElement.parentElement.hidden=f;$('fNew').hidden=true;$('remL').hidden=f;$('lgFg').hidden=m!=='in';$('fMail').hidden=!c;$('fName').hidden=!c;$('fConf').hidden=!c;
   $('tabIn').classList.toggle('on',m==='in');$('tabNew').classList.toggle('on',c);
+  $('lgU').readOnly=c;$('lgU').classList.toggle('ro',c);if(c)$('lgU').value=sugUser();
+  const lu=document.querySelector('label[for=lgU]');if(lu)lu.textContent=c?'Usuario':'Usuario o correo';
   $('lgT').textContent=f?'Restablecer contraseña':c?'Cree su usuario':'Bienvenido';
-  $('lgS').textContent=f?'Escriba su usuario o correo. Le enviaremos un enlace para crear una contraseña nueva.':c?'Sus estudios quedan separados de los de los demás.':'Ingrese con su usuario o correo.';
+  $('lgS').textContent=f?'Escriba su usuario o correo. Le enviaremos un enlace para crear una contraseña nueva.':c?'Su usuario se crea solo con la inicial de su nombre y su primer apellido.':'Ingrese con su usuario o correo.';
   $('lgB').textContent=f?'Enviar enlace':c?'Crear e ingresar':'Ingresar';$('lgP').autocomplete=c?'new-password':'current-password'}
+for(const id of['lgN','lgA'])$(id).addEventListener('input',()=>{if(mode==='new')$('lgU').value=sugUser()});
 $('lgM').onclick=()=>setMode(mode==='in'?'new':'in');
 $('tabIn').onclick=()=>setMode('in');$('lgFg').onclick=()=>setMode('forgot');$('tabNew').onclick=()=>setMode('new');
 const authErr=e=>{const c=e&&e.code||'';return/wrong-password|invalid-credential|user-not-found|invalid-login/.test(c)?'Usuario o contraseña incorrectos.':/email-already/.test(c)?'Ese correo ya tiene un usuario. Ingrese con él o restablezca la contraseña.':/invalid-email/.test(c)?'El correo no es válido.':/weak-password/.test(c)?'La contraseña debe tener al menos 6 caracteres.':/too-many/.test(c)?'Demasiados intentos. Espere unos minutos.':/network/.test(c)?'Sin conexión a internet.':'No se pudo completar. Intente de nuevo.'};
+let creating=false;
 $('lgF').onsubmit=async e=>{e.preventDefault();const E=$('lgE'),B=$('lgB');E.textContent='';await ready;
   if(!db){E.textContent='La app no está configurada todavía (falta Firebase).';return}
-  const v=$('lgU').value.trim().toLowerCase(),p=$('lgP').value;const txt=B.textContent;B.disabled=true;B.textContent='Verificando…';
+  let v=$('lgU').value.trim().toLowerCase();const p=$('lgP').value;const txt=B.textContent;B.disabled=true;B.textContent='Verificando…';
   try{
     if(mode==='forgot'){const m=await mailOf(v);if(!m){E.textContent='No encontramos ese usuario.';return}await auth.sendPasswordResetEmail(m);$('lgOk').textContent='Listo. Revise su correo ('+m.replace(/^(.).*(@.*)$/,'$1•••$2')+') y siga el enlace para crear una contraseña nueva.';return}
     await auth.setPersistence($('lgR').checked?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
-    if(mode==='new'){const n=$('lgN').value.trim(),m=$('lgC').value.trim().toLowerCase();
-      if(!n){E.textContent='Escriba su nombre completo.';return}
-      if(!/^[a-z0-9._-]{3,30}$/.test(v)){E.textContent='El usuario debe tener entre 3 y 30 letras o números, sin espacios ni tildes.';return}
+    if(mode==='new'){const nn=$('lgN').value.trim(),aa=$('lgA').value.trim(),n=(nn+' '+aa).trim(),m=$('lgC').value.trim().toLowerCase();
+      if(!nn||!aa){E.textContent='Escriba sus nombres y sus apellidos.';return}
+      if(!/^[a-z0-9._-]{3,30}$/.test(v)){E.textContent='No se pudo crear el usuario con ese nombre. Revise nombres y apellidos.';return}
       if(!isMail(m)){E.textContent='Escriba su correo, sirve para recuperar la contraseña.';return}
       if(p.length<6){E.textContent='La contraseña debe tener al menos 6 caracteres.';return}
       if(p!==$('lgP2').value){E.textContent='Las contraseñas no coinciden.';return}
-      if((await db.doc('alias/'+v).get()).exists){E.textContent='Ese usuario ya existe. Elija otro.';return}
+      if((await db.doc('alias/'+v).get()).exists){let k=2,nu;do{nu=v+k++}while((await db.doc('alias/'+nu).get()).exists&&k<50);v=nu;$('lgU').value=nu}
       creating=true;const cr=await auth.createUserWithEmailAndPassword(m,p);
       await db.doc('alias/'+v).set({email:m});await db.doc('cuentas/'+v).set({name:n,email:m,uid:cr.user.uid,created:Date.now(),logins:0});creating=false;await enter(v,n,true)}
     else{const m=await mailOf(v);if(!m){E.textContent='Usuario o contraseña incorrectos.';return}await auth.signInWithEmailAndPassword(m,p)}
   }catch(err){creating=false;E.textContent=authErr(err)}finally{B.disabled=false;B.textContent=txt}};
-let creating=false;
 async function userByUid(id){const s=await db.collection('cuentas').where('uid','==',id).limit(1).get();return s.docs[0]?{u:s.docs[0].id,...s.docs[0].data()}:null}
 let unsub=null,uname=null;
 async function seedOwner(){const out={};try{if(me&&me.id){const s=await db.collection('data/users/'+me.id).get();for(const d of s.docs){const v=d.data();if(v&&(v.cargos||v.acts&&v.cfg))out[d.id]=JSON.parse(JSON.stringify(v))}}}catch(e){}
@@ -752,7 +934,6 @@ async function enter(u,name,isNew){uname=u;trackLogin(u);$('admBtn').hidden=!ADM
   LS='tiempos-hosp-v1-u-'+u;let own=null;try{own=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
   areas={};if(own&&own.areas&&Object.keys(own.areas).length){areas=own.areas;cur=own.cur}
   else if(isNew&&db&&me&&me.isOwner){areas=await seedOwner()}
-  if(!Object.keys(areas).length){const a=newArea('Central de Mezclas',ACTS);areas[a.id]=a}
   if(!areas[cur])cur=Object.keys(areas)[0];curAct=null;ppId=null;
   $('who').hidden=false;$('whoName').textContent=name||u;$('whoAv').textContent=(name||u).split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
   $('lg').hidden=true;$('lgP').value='';$('lgP2').value='';render();startSync()}
