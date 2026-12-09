@@ -164,6 +164,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
 .ract{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--bg)}
 .ract h3{margin:0 0 6px;font-family:Poppins,sans-serif;font-size:16px;color:#321275;display:flex;gap:8px;align-items:center}
 .ract h3 span{width:28px;height:28px;border-radius:50%;background:#5021D5;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.espw{border:1px solid #F0C36D;background:#FFF8EA;border-radius:14px;padding:10px;display:grid;gap:8px}.espw .row{gap:8px}.espb{min-height:48px;border-radius:12px;border:1px solid #E0A73A;background:#fff;color:#7A4A00;font-weight:700;cursor:pointer;font-size:15px}.espb.on{background:#E0A73A;color:#fff}.espw input{min-height:44px}.espl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.espl li{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid #F0C36D;background:#FFF8EA;border-radius:12px;padding:8px 12px;font-size:14px}.espl b{color:#7A4A00}.espl button{border:0;background:none;color:#7A4A00;cursor:pointer;font-size:13px}.esph{font-weight:700;color:#7A4A00;margin:14px 0 4px;font-size:14px}
+.jsub{font-size:15px;color:#5021D5;margin:4px 0 8px;font-weight:700}.fschk{display:flex;gap:8px;align-items:center;font-size:15px;margin-bottom:10px;cursor:pointer}.fschk input{width:18px;height:18px;min-height:0}
 .camb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px dashed #9B7BF0;border-radius:14px;color:#5021D5;font-weight:600;cursor:pointer;background:var(--bg);margin:0}.camt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.camt img{width:56px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .rsum{margin:0 0 10px;font-size:14px;color:#2e7d4f;font-weight:600}.rdet{margin-top:10px}.rdet>summary{cursor:pointer;color:#5021D5;font-weight:600;font-size:14px}
 .ract.std{background:#F7F3FF}.ract.std h3::after{content:'Siempre incluida';margin-left:auto;font-size:12px;font-family:Inter;font-weight:600;padding:3px 10px;border-radius:999px;background:#321275;color:#fff}
@@ -319,6 +321,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
   <div style="display:flex;flex-direction:column;gap:18px">
     <div class="card">
       <h2>Jornada del cargo</h2>
+      <h3 class="jsub">Lunes a viernes</h3>
       <div class="cfg">
         <div><label for="c_ing">Hora de ingreso</label><input id="c_ing" type="time"></div>
         <div><label for="c_sal">Hora de salida</label><input id="c_sal" type="time"></div>
@@ -330,6 +333,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
         <div><label for="c_otr">Otros tiempos no productivos (min)</label><input id="c_otr" type="number" step="5" min="0"></div>
       </div>
       <div class="avail" id="avail"></div>
+      <h3 class="jsub" style="margin-top:18px">Fin de semana</h3>
+      <label class="fschk"><input type="checkbox" id="f_on"> Este cargo trabaja fin de semana</label>
+      <div class="cfg" id="fsBox" hidden>
+        <div><label for="f_ing">Hora de ingreso</label><input id="f_ing" type="time"></div>
+        <div><label for="f_sal">Hora de salida</label><input id="f_sal" type="time"></div>
+        <div><label for="f_per">Personas en el turno</label><input id="f_per" type="number" step="1" min="0"></div>
+        <div><label for="f_jor">Jornada (horas, se calcula sola)</label><input id="f_jor" type="number" readonly></div>
+      </div>
+      <div class="avail" id="favail" hidden></div>
     </div>
     <div class="card">
       <h2>Actividades</h2>
@@ -381,6 +393,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
       <div><label for="ppAct">Actividad</label><select id="ppAct"></select></div>
       <div class="aviso" id="recHint" hidden><span><b>Cómo funciona:</b> pulsa el botón cuando la persona empiece la actividad. Ella dice en voz alta cada paso <u>justo al empezarlo</u> («ahora reviso la orden», «ahora alisto los insumos»…). Cada paso aparece a la derecha con su cronómetro. Al pulsar <b>Detener</b> se guardan los pasos con sus tiempos.</span></div>
       <button type="button" class="bigmic rec" id="ppRec" hidden><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="7" fill="currentColor"/></svg><span>Dictar y cronometrar paso a paso</span></button>
+      <div class="espw"><input id="espM" placeholder="¿Qué pasa en la espera? Ej. contesta una llamada, le preguntan algo, sale a algo urgente" aria-label="Motivo de la espera"><button type="button" class="espb" id="espB">⏸ Iniciar tiempo de espera</button></div>
       <label class="camb">📷 Tomar foto mientras graba<input type="file" accept="image/*" capture="environment" multiple hidden data-cam="pp"></label>
       
       <button type="button" class="bigmic" id="ppMic" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Dictar el proceso</span></button>
@@ -389,7 +402,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
       <p class="mhint" id="kbHint" hidden>En iPhone o celular: toca el cuadro de texto y usa el micrófono 🎤 del teclado para dictar. Luego pulsa «Armar pasos».</p>
       <div class="msg" id="ppMsg" style="margin:0"></div>
     </div>
-    <div><ol class="steps" id="steps"></ol><div id="obs"></div><div id="recs"></div></div>
+    <div><ol class="steps" id="steps"></ol><div id="obs"></div><div id="espL"></div><div id="recs"></div></div>
   </div>
 </div></section>
 
@@ -504,10 +517,12 @@ function stats(a){const t=a.t.map(x=>x.m),n=t.length,sup=(+A().cfg.sup||0)/100;
   const std=avg*(1+sup);return{n,avg,min:Math.min(...t),max:Math.max(...t),sd,std,load:std*(+a.qty||0),need}}
 const toM=t=>{const[h,m]=String(t||'0:0').split(':');return(+h||0)*60+(+m||0)};
 const addH=(t,h)=>{let m=(toM(t)+Math.round(h*60))%1440;if(m<0)m+=1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function fsJor(c){let d=toM(c.fsSal||'00:00')-toM(c.fsIng||'00:00');if(d<=0)d+=1440;return Math.round(d/60*100)/100}
 function avail(){const c=A().cfg;return Math.max(0,(+c.jor||0)*60-(+c.alm||0)-(+c.brk||0)-(+c.otr||0))}
 /* render */
 function renderAreas(){$('pills').innerHTML=Object.values(areas).map(a=>`<span class="pw${a.id===cur?' on':''}"><button type="button" role="tab" class="pill${a.id===cur?' on':''}" aria-selected="${a.id===cur}" data-area="${esc(a.id)}">${esc(a.name)}</button>${a.id===cur?`<button type="button" class="px" data-renarea="${esc(a.id)}" title="Renombrar" aria-label="Renombrar ${esc(a.name)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" class="px" data-delarea="${esc(a.id)}" title="Eliminar flujo" aria-label="Eliminar ${esc(a.name)}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>`:''}</span>`).join('')+'<button type="button" class="pill add" id="addArea">+ Flujo</button>'}
 function renderCfg(){const c=A().cfg;if(!c.ing)c.ing='07:00';if(!c.sal)c.sal=addH(c.ing,+c.jor||0);for(const k of['ing','sal','jor','per','alm','brk','sup','otr']){const el=$('c_'+k);if(document.activeElement!==el)el.value=c[k]}
+  const fon=!!c.fsOn;$('f_on').checked=fon;$('fsBox').hidden=!fon;$('favail').hidden=!fon;if(fon){if(!c.fsIng)c.fsIng='07:00';if(!c.fsSal)c.fsSal='13:00';if(c.fsPer==null)c.fsPer=1;const fj=fsJor(c);for(const[k,v]of[['ing',c.fsIng],['sal',c.fsSal],['per',c.fsPer],['jor',fj]]){const el=$('f_'+k);if(document.activeElement!==el)el.value=v}const fd=Math.max(0,fj*60-(+c.alm||0)-(+c.brk||0)-(+c.otr||0));$('favail').innerHTML=`Fin de semana · tiempo productivo por persona: <b>${esc(hm(fd))}</b> (${esc(nf(fd,0))} min) · Equipo: <b>${esc(hm(fd*(+c.fsPer||0)))}</b>`}
   const d=avail();$('avail').innerHTML=`Tiempo productivo por persona: <b>${esc(hm(d))}</b> (${esc(nf(d,0))} min) · Equipo: <b>${esc(hm(d*(+c.per||0)))}</b>`}
 function renderActSel(){const acts=A().acts;if(!acts.find(a=>a.id===curAct))curAct=acts[0]?.id||null;
   $('act').innerHTML=acts.length?acts.map(a=>`<option value="${esc(a.id)}"${a.id===curAct?' selected':''}>${esc(a.name)} (${a.t.length})</option>`).join(''):'<option value="">Agrega una actividad</option>'}
@@ -533,7 +548,7 @@ function renderSteps(){const acts=A().acts;if(!acts.find(a=>a.id===ppId))ppId=cu
   const a=acts.find(x=>x.id===ppId);const st=(a&&a.steps)||[];
   const avgs=st.map((_,i)=>{const v=(a.t||[]).map(x=>x.p&&x.p[i]).filter(v=>v>0);return v.length?v.reduce((p,c)=>p+c,0)/v.length:NaN});
   $('steps').innerHTML=st.length?st.map((p,i)=>`<li><span class="n">${i+1}</span><div><div class="t">${esc(p.name)}</div>${p.desc?`<div class="d">${esc(p.desc)}</div>`:''}${Number.isFinite(avgs[i])?`<div class="tm">Promedio: ${esc(nf(avgs[i]))} min (${esc(mmss(avgs[i]))})</div>`:''}</div><div class="ac"><button type="button" data-up="${i}" aria-label="Subir paso ${i+1}"${i?'':' disabled'}>↑</button><button type="button" data-dn="${i}" aria-label="Bajar paso ${i+1}"${i<st.length-1?'':' disabled'}>↓</button><button type="button" data-ed="${i}">Editar</button><button type="button" data-rmp="${i}" style="color:#7A4A00">Quitar</button></div></li>`).join(''):'<li style="display:block;color:var(--mute)">Aún no hay pasos para esta actividad. Dicta o escribe cómo se hace y pulsa «Armar pasos».</li>';
-  $('obs').innerHTML=a&&a.obs?`<p class="obs">${esc(a.obs)}</p>`:'';
+  renderEsp();$('obs').innerHTML=a&&a.obs?`<p class="obs">${esc(a.obs)}</p>`:'';
   if(a&&document.activeElement!==$('narr')&&!window.__dicOn)$('narr').value=a.narr||''}
 function renderPer(){const c=A();c.people=c.people||[];if(c.curP&&!c.people.includes(c.curP))c.curP='';$('midiendo').innerHTML=`Cargo: <b>${esc(c.name)}</b> · Persona: <b>${esc(c.curP||'Sin nombre')}</b>`;const ini=n=>n.split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();$('per').innerHTML=c.people.map(n=>`<button type="button" role="radio" aria-checked="${n===c.curP}" class="pc${n===c.curP?' on':''}" data-p="${esc(n)}"><span class="pa">${esc(ini(n))}</span>${esc(n)}</button>`).join('')+`<button type="button" class="pc add" id="addPer"><span class="pa">+</span>${c.people.length?'Agregar':'Agregar persona'}</button>`}
 function stage(){const a=AR();return !a?'flujo':!a.cargos.length?'cargo':'ok'}
@@ -562,6 +577,9 @@ $('act').onchange=e=>{curAct=e.target.value;ppId=curAct;renderChips();renderStep
 $('chips').onclick=e=>{const i=e.target.dataset.rm;if(i==null)return;const a=A().acts.find(x=>x.id===curAct);const[r]=a.t.splice(+i,1);persist(cur);renderActSel();renderChips();renderTable();say(`Toma de ${nf(r.m)} min borrada`,()=>{a.t.splice(+i,0,r);persist(cur);renderActSel();renderChips();renderTable()})};
 /* configuración */
 for(const k of['jor','per','alm','brk','sup','otr'])$('c_'+k).addEventListener('input',e=>{const c=A().cfg;c[k]=e.target.value===''?0:+e.target.value;if(k==='jor')c.sal=addH(c.ing,c.jor);persist(cur);renderCfg();renderTable()});
+$('f_on').addEventListener('change',e=>{A().cfg.fsOn=e.target.checked;persist(cur);renderCfg()});
+for(const k of['ing','sal'])$('f_'+k).addEventListener('change',e=>{if(!e.target.value)return;A().cfg[k==='ing'?'fsIng':'fsSal']=e.target.value;persist(cur);renderCfg()});
+$('f_per').addEventListener('input',e=>{A().cfg.fsPer=e.target.value===''?0:+e.target.value;persist(cur);renderCfg()});
 for(const k of['ing','sal'])$('c_'+k).addEventListener('change',e=>{const c=A().cfg;if(!e.target.value)return;c[k]=e.target.value;let d=toM(c.sal)-toM(c.ing);if(d<=0)d+=1440;c.jor=Math.round(d/60*100)/100;persist(cur);renderCfg();renderTable()});
 $('tb').addEventListener('input',e=>{const id=e.target.dataset.qty;if(!id)return;A().acts.find(a=>a.id===id).qty=+e.target.value||0;persist(cur);const tot=A().acts.reduce((p,a)=>p+stats(a).load,0);renderVerdict(tot);const tr=e.target.closest('tr'),s=stats(A().acts.find(a=>a.id===id));tr.cells[6].textContent=s.load?hm(s.load):'—'});
 $('tb').addEventListener('change',()=>renderTable());
@@ -613,13 +631,22 @@ $('steps').onclick=async e=>{const b=e.target.closest('button');if(!b)return;con
   else if(d.ed){const n=await ask('Editar paso',st[+d.ed].name);if(!n)return;st[+d.ed].name=n}
   else if(d.rmp){const i=+d.rmp,[x]=st.splice(i,1);persist(cur);renderSteps();say(`Paso «${x.name}» quitado`,()=>{st.splice(i,0,x);persist(cur);renderSteps()});return}else return;
   persist(cur);renderSteps()};
+/* tiempos de espera */
+let esp=null,espIv=0;
+const espNow=()=>performance.now();
+function espLbl(){const b=$('espB');if(!esp){b.classList.remove('on');b.textContent='⏸ Iniciar tiempo de espera';return}const s=(espNow()-esp.t)/1000;b.classList.add('on');b.textContent=`⏹ En espera ${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')} · Terminar espera`}
+function espEnd(){if(!esp)return;const e=esp;esp=null;clearInterval(espIv);const dur=(espNow()-e.t)/60000;const a=A().acts.find(x=>x.id===e.aid);const mot=($('espM').value.trim()||e.mot||'Sin motivo');if(rec&&rec.aid===e.aid)rec.esp.push({s:(e.t-rec.t0)/1000,e:(espNow()-rec.t0)/1000});if(a&&dur>0){a.esp=a.esp||[];const r={m:Math.round(dur*10000)/10000,at:e.at,mot};if(A().curP)r.pn=A().curP;a.esp.push(r);persist(cur)}$('espM').value='';espLbl();renderEsp();say(`Espera guardada: ${mmss(dur)} · ${mot}`)}
+$('espB').onclick=()=>{if(esp)return espEnd();const a=ppA();if(!a){say('Primero agrega una actividad.');return}esp={t:espNow(),at:Date.now(),aid:a.id,mot:$('espM').value.trim()};espIv=setInterval(espLbl,250);espLbl()};
+function renderEsp(){const a=ppA();const l=(a&&a.esp)||[];if(!l.length){$('espL').innerHTML='';return}const tot=l.reduce((p,c)=>p+c.m,0);$('espL').innerHTML=`<div class="esph">⏸ Tiempos de espera · ${l.length} · total ${esc(mmss(tot))} (${esc(nf(tot))} min)</div><ul class="espl">${l.map((x,i)=>`<li><span><b>${esc(mmss(x.m))}</b> · ${esc(x.mot)}${x.pn?` · <span style="color:var(--mute)">${esc(x.pn)}</span>`:''}</span><span><button type="button" data-espe="${i}">Editar</button><button type="button" data-espq="${i}">Quitar</button></span></li>`).join('')}</ul>`}
+$('espL').addEventListener('click',async e=>{const a=ppA();if(!a||!a.esp)return;const q=e.target.dataset.espq,ed=e.target.dataset.espe;if(q!=null){a.esp.splice(+q,1);persist(cur);renderEsp()}else if(ed!=null){const v=await ask('Motivo de la espera',a.esp[+ed].mot);if(v!=null&&v.trim()){a.esp[+ed].mot=v.trim();persist(cur);renderEsp()}}});
+const espAdj=(r,t)=>t-r.esp.reduce((p,w)=>p+Math.max(0,Math.min(t,w.e)-w.s),0);
 /* grabar y cronometrar */
 let rec=null,recIv=0,phS=null;
 const recBtn=()=>$('ppRec');
 function recLabel(){if(!rec)return;const s=(performance.now()-rec.t0)/1000;recBtn().querySelector('span').textContent=`Grabando ${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')} · Detener`;liveSteps(s)}
 function liveSteps(now){if(!rec)return;const sg=rec.segs;const rows=sg.map((x,i)=>{const st=i===0?0:x.s,en=i<sg.length-1?sg[i+1].s:now;return `<li class="live${i===sg.length-1?' run':''}"><span class="n">${i+1}</span><div><div class="t">${esc(x.text)}</div></div><div class="tm" style="font-size:16px">${esc(mmss(Math.max(0,en-st)/60))}</div></li>`});$('steps').innerHTML=rows.length?rows.join(''):`<li style="display:block;color:var(--mute)">⏺ Grabando… cuando la persona diga el primer paso aparecerá aquí con su tiempo.</li>`;$('obs').innerHTML=''}
 $('ppRec').onclick=()=>{if(!dic)return;if(rec&&dic.active()){dic.stop();return}const a=ppA();if(!a){say('Primero agrega una actividad.');return}if(t0){say('Detén primero el cronómetro de arriba.');return}
-  dT='rec';rec={t0:performance.now(),segs:[],aid:a.id};chT=[];audStart();phS=null;dBase='';$('narr').value='';
+  dT='rec';rec={t0:performance.now(),segs:[],aid:a.id,esp:[]};chT=[];audStart();phS=null;dBase='';$('narr').value='';
   dic.start({language:'es'}).then(()=>{rec.t0=performance.now();recBtn().classList.add('on');recIv=setInterval(recLabel,250);recLabel()}).catch(err=>{rec=null;audStop();if(err&&err.code==='not_granted'){$('ppRec').hidden=true;$('ppMic').hidden=true}else if(err&&err.code!=='stopped')$('ppMsg').textContent='No se pudo iniciar la grabación; intenta de nuevo'})};
 const ts=s=>`[${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}]`;
 const splitConn=t=>t.split(/[.;!?]+\s*|,?\s+(?=(?:y\s+)?(?:luego|después|despues|entonces|ahora|finalmente|posteriormente|enseguida|por último|a continuación)\b)/i).map(x=>x.trim()).filter(Boolean);
@@ -627,7 +654,7 @@ let chT=[];
 function recPartial(text){if(!rec)return;const now=(performance.now()-rec.t0)/1000;if(text&&phS==null)phS=now;if(text){const n=splitConn(text).length;for(let i=0;i<n;i++)if(chT[i]==null)chT[i]=i===0?phS:now}const base=rec.segs.map(x=>ts(x.s)+' '+x.text).join('\n');$('narr').value=(base+(text?'\n'+ts(phS||0)+' '+text:'')).trim()}
 function recFinal(text){if(!rec)return;const t=text.trim();if(!t)return;const now=(performance.now()-rec.t0)/1000,parts=splitConn(t),base=phS!=null?phS:now;parts.forEach((x,i)=>{let st=chT[i]!=null?chT[i]:(i===0?base:null);if(st==null)st=base+(now-base)*i/parts.length;rec.segs.push({s:st,text:x})});chT=[];phS=null;recPartial('');liveSteps((performance.now()-rec.t0)/1000)}
 async function recEnd(){clearInterval(recIv);recBtn().classList.remove('on');recBtn().querySelector('span').textContent='Dictar y cronometrar paso a paso';if(!rec)return;
-  const r=rec;rec=null;const end=(performance.now()-r.t0)/1000;const a=A().acts.find(x=>x.id===r.aid);const ablob=await audStop();if(!a)return;if(ablob)audSave(a,ablob,r.segs,end);
+  if(esp)espEnd();const r=rec;rec=null;const end0=(performance.now()-r.t0)/1000;const end=espAdj(r,end0);r.segs.forEach(x=>x.s=espAdj(r,x.s));const a=A().acts.find(x=>x.id===r.aid);const ablob=await audStop();if(!a)return;if(ablob)audSave(a,ablob,r.segs,end);
   a.narr=r.segs.map(x=>x.text).join(' ');persist(cur);
   if(!r.segs.length){$('ppMsg').textContent='No se escuchó nada. Intenta de nuevo hablando más cerca.';return}
   if(!smp){let segs=r.segs.map(x=>({s:x.s,t:cleanPhrase(x.text)})).filter(x=>x.t.length>=4);if(!segs.length)segs=[{s:0,t:'Actividad completa'}];segs[0].s=0;let p;if((a.steps||[]).length){p=a.steps.map(()=>0);segs.slice(0,a.steps.length).forEach((x,i,arr)=>{const nx=i<arr.length-1?arr[i+1].s:end;p[i]=Math.max(0,(nx-x.s)/60)})}else{a.steps=segs.map(x=>({id:uid(),name:capz(x.t.split(' ').slice(0,8).join(' ')),desc:x.t.split(' ').length>8?capz(x.t):''}));p=segs.map((x,i)=>Math.max(0,((i<segs.length-1?segs[i+1].s:end)-x.s)/60))}const pc=curAct;curAct=a.id;addTime(end/60,p);curAct=pc;renderActSel();renderSteps();$('ppMsg').textContent='Cada frase que dijo se tomó como el inicio de un paso. Ajuste los nombres si hace falta.';say(`Toma guardada: ${nf(end/60)} min, repartida en ${p.filter(v=>v>0).length} pasos.`);return}
@@ -850,7 +877,7 @@ let mt;function say(t,undo){const m=$('msg');m.innerHTML=esc(t)+(undo?' <button 
 /* exportar */
 const cell=v=>{v=String(v??'');return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 const num=n=>Number.isFinite(n)?String(Math.round(n*100)/100).replace('.',','):'';
-function csvResumen(){const ar=A(),c=ar.cfg,d=avail();let tot=0;const L=[['Área',AN()],['Fecha',new Date().toLocaleString('es-CO')],['Hora de ingreso',c.ing||''],['Hora de salida',c.sal||''],['Jornada (h)',num(+c.jor)],['Almuerzo (min)',c.alm],['Breaks (min)',c.brk],['Otros no productivos (min)',c.otr],['Suplemento (%)',c.sup],['Tiempo productivo por persona (min)',num(d)],['Personas actuales',c.per],[],['Actividad','Cantidad/día','Tomas','Promedio (min)','Desv. estándar','Mín','Máx','Estándar (min)','Carga/día (min)','Tomas recomendadas']];
+function csvResumen(){const ar=A(),c=ar.cfg,d=avail();let tot=0;const L=[['Área',AN()],['Fecha',new Date().toLocaleString('es-CO')],['Hora de ingreso',c.ing||''],['Hora de salida',c.sal||''],['Jornada (h)',num(+c.jor)],['Almuerzo (min)',c.alm],['Breaks (min)',c.brk],['Otros no productivos (min)',c.otr],['Suplemento (%)',c.sup],['Tiempo productivo por persona (min)',num(d)],['Personas actuales',c.per],...(c.fsOn?[['Fin de semana ingreso',c.fsIng],['Fin de semana salida',c.fsSal],['Fin de semana personas',c.fsPer]]:[]),[],['Actividad','Cantidad/día','Tomas','Promedio (min)','Desv. estándar','Mín','Máx','Estándar (min)','Carga/día (min)','Tomas recomendadas']];
   for(const a of ar.acts){const s=stats(a);tot+=s.load;L.push([a.name,a.qty,s.n,num(s.avg),num(s.sd),num(s.min),num(s.max),num(s.std),num(s.load),Number.isFinite(s.need)?s.need:''])}
   L.push([],['Carga total/día (min)',num(tot)],['Personas necesarias',num(d?tot/d:NaN)],['Ocupación (%)',num(d*c.per?tot/(d*c.per)*100:NaN)],['Resultado',$('vTitle').textContent]);
   return L.map(r=>r.map(cell).join(';')).join('\r\n')}
@@ -904,6 +931,11 @@ async function buildXlsx(){await loadXL();const ar=A(),c=ar.cfg,d=avail(),per=+c
   w2.getRow(1).height=24;w2.getRow(1).eachCell(x=>{x.font={name:F,bold:true,color:{argb:W}};x.fill=fill(I);x.alignment={vertical:'middle',horizontal:'center'}});
   let k=0;for(const a of ar.acts)a.t.forEach((x,i)=>{const rw=w2.addRow([AR().name,A().name,x.pn||'Sin nombre',a.name,i+1,x.m,mmss(x.m),new Date(x.at)]);rw.getCell(6).numFmt='0.00';rw.getCell(8).numFmt='dd/mm/yyyy hh:mm';rw.eachCell(c2=>{c2.font={name:F,size:11};c2.border=bd;if(k%2===0)c2.fill=fill(LL)});k++});
   if(k)w2.autoFilter={from:'A1',to:'H1'};
+  if(ar.acts.some(a=>(a.esp||[]).length)){const w3=wb.addWorksheet('Tiempos de espera',{views:[{state:'frozen',ySplit:1,showGridLines:false}]});
+  w3.columns=[{header:'Flujo',width:22},{header:'Cargo',width:24},{header:'Persona',width:24},{header:'Actividad',width:36},{header:'Motivo de la espera',width:44},{header:'Minutos',width:11},{header:'mm:ss',width:10},{header:'Fecha y hora',width:20}];
+  w3.getRow(1).height=24;w3.getRow(1).eachCell(x=>{x.font={name:F,bold:true,color:{argb:W}};x.fill=fill(I);x.alignment={vertical:'middle',horizontal:'center'}});
+  let j=0;for(const a of ar.acts)(a.esp||[]).forEach(x=>{const rw=w3.addRow([AR().name,A().name,x.pn||'Sin nombre',a.name,x.mot,x.m,mmss(x.m),new Date(x.at)]);rw.getCell(6).numFmt='0.00';rw.getCell(8).numFmt='dd/mm/yyyy hh:mm';rw.eachCell(c2=>{c2.font={name:F,size:11};c2.border=bd;c2.alignment={vertical:'top',wrapText:true};if(j%2===0)c2.fill=fill(LL)});j++});
+  w3.autoFilter={from:'A1',to:'H1'}}
   return await wb.xlsx.writeBuffer()}
 const fname=k=>`${cur}-${k}-${new Date().toLocaleDateString('es-CO').replace(/\//g,'-')}.csv`;
 $('xCsv').onclick=async()=>{const b=$('xCsv');b.disabled=true;b.textContent='Preparando…';try{const buf=await buildXlsx();const name=`${cur}-estudio-tiempos-${new Date().toLocaleDateString('es-CO').replace(/\//g,'-')}.xlsx`;if(dl){await dl.save({filename:name,data:new Blob([buf])});say('Excel listo: '+name)}else say('La descarga no está disponible en esta vista')}catch(e){if(!e||e.code!=='declined')say('No se pudo generar el Excel; usa «Copiar tabla»')}b.disabled=false;b.textContent='Descargar Excel'};
