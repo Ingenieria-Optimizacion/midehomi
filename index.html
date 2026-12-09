@@ -368,6 +368,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
 .steps .tm{font-size:13px;font-weight:600;color:#5021D5;white-space:nowrap}
 .steps .ac{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .steps .ac button{min-height:34px;padding:0 9px;font-size:13px}
+.rech{font-family:Poppins,sans-serif;font-size:16px;color:#321275;margin:18px 0 8px}.recit{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--bg)}.rect{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}.rect b{color:#321275}.recit audio{width:100%;margin-top:8px}.recit summary{cursor:pointer;color:#5021D5;font-size:13px;margin-top:6px}.recit textarea{min-height:110px;margin-top:6px}
 .obs{margin:12px 0 0;padding:12px;border-radius:12px;background:var(--warnbg);color:var(--red);font-size:14px}
 .curstep{text-align:center;font-weight:600;color:#5021D5;min-height:1.5em;margin-top:6px}
 </style>
@@ -388,7 +389,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
       <p class="mhint" id="kbHint" hidden>En iPhone o celular: toca el cuadro de texto y usa el micrófono 🎤 del teclado para dictar. Luego pulsa «Armar pasos».</p>
       <div class="msg" id="ppMsg" style="margin:0"></div>
     </div>
-    <div><ol class="steps" id="steps"></ol><div id="obs"></div></div>
+    <div><ol class="steps" id="steps"></ol><div id="obs"></div><div id="recs"></div></div>
   </div>
 </div></section>
 
@@ -618,13 +619,13 @@ const recBtn=()=>$('ppRec');
 function recLabel(){if(!rec)return;const s=(performance.now()-rec.t0)/1000;recBtn().querySelector('span').textContent=`Grabando ${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')} · Detener`;liveSteps(s)}
 function liveSteps(now){if(!rec)return;const sg=rec.segs;const rows=sg.map((x,i)=>{const st=i===0?0:x.s,en=i<sg.length-1?sg[i+1].s:now;return `<li class="live${i===sg.length-1?' run':''}"><span class="n">${i+1}</span><div><div class="t">${esc(x.text)}</div></div><div class="tm" style="font-size:16px">${esc(mmss(Math.max(0,en-st)/60))}</div></li>`});$('steps').innerHTML=rows.length?rows.join(''):`<li style="display:block;color:var(--mute)">⏺ Grabando… cuando la persona diga el primer paso aparecerá aquí con su tiempo.</li>`;$('obs').innerHTML=''}
 $('ppRec').onclick=()=>{if(!dic)return;if(rec&&dic.active()){dic.stop();return}const a=ppA();if(!a){say('Primero agrega una actividad.');return}if(t0){say('Detén primero el cronómetro de arriba.');return}
-  dT='rec';rec={t0:performance.now(),segs:[],aid:a.id};phS=null;dBase='';$('narr').value='';
-  dic.start({language:'es'}).then(()=>{rec.t0=performance.now();recBtn().classList.add('on');recIv=setInterval(recLabel,250);recLabel()}).catch(err=>{rec=null;if(err&&err.code==='not_granted'){$('ppRec').hidden=true;$('ppMic').hidden=true}else if(err&&err.code!=='stopped')$('ppMsg').textContent='No se pudo iniciar la grabación; intenta de nuevo'})};
+  dT='rec';rec={t0:performance.now(),segs:[],aid:a.id};audStart();phS=null;dBase='';$('narr').value='';
+  dic.start({language:'es'}).then(()=>{rec.t0=performance.now();recBtn().classList.add('on');recIv=setInterval(recLabel,250);recLabel()}).catch(err=>{rec=null;audStop();if(err&&err.code==='not_granted'){$('ppRec').hidden=true;$('ppMic').hidden=true}else if(err&&err.code!=='stopped')$('ppMsg').textContent='No se pudo iniciar la grabación; intenta de nuevo'})};
 const ts=s=>`[${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}]`;
 function recPartial(text){if(!rec)return;if(text&&phS==null)phS=(performance.now()-rec.t0)/1000;const base=rec.segs.map(x=>ts(x.s)+' '+x.text).join('\n');$('narr').value=(base+(text?'\n'+ts(phS||0)+' '+text:'')).trim()}
 function recFinal(text){if(!rec)return;const t=text.trim();if(!t)return;rec.segs.push({s:phS!=null?phS:(performance.now()-rec.t0)/1000,text:t});phS=null;recPartial('');liveSteps((performance.now()-rec.t0)/1000)}
 async function recEnd(){clearInterval(recIv);recBtn().classList.remove('on');recBtn().querySelector('span').textContent='Dictar y cronometrar paso a paso';if(!rec)return;
-  const r=rec;rec=null;const end=(performance.now()-r.t0)/1000;const a=A().acts.find(x=>x.id===r.aid);if(!a)return;
+  const r=rec;rec=null;const end=(performance.now()-r.t0)/1000;const a=A().acts.find(x=>x.id===r.aid);const ablob=await audStop();if(!a)return;if(ablob)audSave(a,ablob,r.segs,end);
   a.narr=r.segs.map(x=>x.text).join(' ');persist(cur);
   if(!r.segs.length){$('ppMsg').textContent='No se escuchó nada. Intenta de nuevo hablando más cerca.';return}
   if(!smp){let segs=r.segs.map(x=>({s:x.s,t:cleanPhrase(x.text)})).filter(x=>x.t.split(' ').length>=2);if(!segs.length)segs=[{s:0,t:'Actividad completa'}];segs[0].s=0;let p;if((a.steps||[]).length){p=a.steps.map(()=>0);segs.slice(0,a.steps.length).forEach((x,i,arr)=>{const nx=i<arr.length-1?arr[i+1].s:end;p[i]=Math.max(0,(nx-x.s)/60)})}else{a.steps=segs.map(x=>({id:uid(),name:capz(x.t.split(' ').slice(0,8).join(' ')),desc:x.t.split(' ').length>8?capz(x.t):''}));p=segs.map((x,i)=>Math.max(0,((i<segs.length-1?segs[i+1].s:end)-x.s)/60))}const pc=curAct;curAct=a.id;addTime(end/60,p);curAct=pc;renderActSel();renderSteps();$('ppMsg').textContent='Cada frase que dijo se tomó como el inicio de un paso. Ajuste los nombres si hace falta.';say(`Toma guardada: ${nf(end/60)} min, repartida en ${p.filter(v=>v>0).length} pasos.`);return}
@@ -692,6 +693,7 @@ $('onbB').onclick=()=>stage()==='flujo'?addArea():addCargo();
 
 /* armado local de pasos */
 const FILL=/$^/g;
+const capz=x=>x.charAt(0).toUpperCase()+x.slice(1);
 const FILL_PH=['ay no me acuerdo','no me acuerdo bien','me acuerdo','yo no sé','yo no se','no sé','no se','no me acuerdo','no recuerdo','la verdad','mejor dicho','o sea','como se llama','cómo se llama','cómo es que se llama','como es que se llama','digamos que','digamos','como que','tipo que','es que','pues nada','y ya','y listo','y eso','¿sí?','¿no?','¿cierto?','¿verdad?','ay no','ay','uy','ah','eh','ehh','em','emm','mmm','mm','este','pues','bueno','obvio','obvi','obviamente','tipo','vale','okey','ok','ya','listo','nada','digo','cierto','o algo así','más o menos','entonces'];
 const FILL_RE=new RegExp('(^|[\\s,.;¿¡])('+FILL_PH.sort((a,b)=>b.length-a.length).map(x=>x.replace(/[?¿.*+()[\]]/g,'\\$&')).join('|')+')(?=[\\s,.;!?]|$)','gi');
 const VIRR={hago:'hacer',pongo:'poner',salgo:'salir',tengo:'tener',voy:'ir',digo:'decir',traigo:'traer',vengo:'venir',doy:'dar',veo:'ver',leo:'leer',pido:'pedir',sigo:'seguir',elijo:'elegir',consigo:'conseguir',recibo:'recibir',escribo:'escribir',imprimo:'imprimir',subo:'subir',abro:'abrir',cierro:'cerrar',empiezo:'empezar',comienzo:'comenzar',vuelvo:'volver',muevo:'mover',devuelvo:'devolver',compruebo:'comprobar',encuentro:'encontrar',muestro:'mostrar',cuento:'contar',pruebo:'probar',introduzco:'introducir',traduzco:'traducir',conozco:'conocer',ofrezco:'ofrecer',agradezco:'agradecer',distribuyo:'distribuir',incluyo:'incluir',construyo:'construir',sirvo:'servir',mido:'medir',repito:'repetir',corrijo:'corregir',dirijo:'dirigir',exijo:'exigir',escojo:'escoger',recojo:'recoger',protejo:'proteger',cojo:'coger',hiervo:'hervir',siento:'sentar',caliento:'calentar',friego:'fregar',riego:'regar',prendo:'prender',enciendo:'encender',extiendo:'extender',entiendo:'entender',atiendo:'atender',respondo:'responder',escondo:'esconder',vendo:'vender',meto:'meter',como:'comer',bebo:'beber',debo:'deber',puedo:'poder',quiero:'querer',suelo:'soler',coloco:'colocar',busco:'buscar',saco:'sacar',marco:'marcar',toco:'tocar',verifico:'verificar',aplico:'aplicar',explico:'explicar',identifico:'identificar',clasifico:'clasificar',notifico:'notificar',rectifico:'rectificar',justifico:'justificar',llego:'llegar',pago:'pagar',entrego:'entregar',cargo:'cargar',descargo:'descargar',agrego:'agregar',alcanzo:'alcanzar',organizo:'organizar',realizo:'realizar',analizo:'analizar',autorizo:'autorizar',utilizo:'utilizar',actualizo:'actualizar',finalizo:'finalizar',paso:'pasar',reviso:'revisar'};
@@ -819,6 +821,28 @@ async function camAdd(aid,files){const a=A().acts.find(x=>x.id===aid);if(!a){say
 function renderCamT(){const a=A()&&A().acts.find(x=>x.id===curAct);const fs=(a&&a.rol&&a.rol.fotos)||[];$('camT').innerHTML=fs.slice(-6).map(f=>`<img data-fid="${esc(f)}" alt="">`).join('');$('camT').querySelectorAll('img').forEach(async im=>{im.src=await fotoGet(im.dataset.fid)||''})}
 $('camI').addEventListener('change',e=>{camAdd(curAct,[...e.target.files]);e.target.value=''});
 document.querySelector('[data-cam=pp]').addEventListener('change',e=>{camAdd(ppId||curAct,[...e.target.files]);e.target.value=''});
+/* ===== audio de las grabaciones ===== */
+let aMR=null,aChunks=[],aStream=null;const AUD={};
+function audStart(){aMR=null;aChunks=[];if(!navigator.mediaDevices||!window.MediaRecorder)return;
+  navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{aStream=st;const mt=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+    try{aMR=new MediaRecorder(st,mt?{mimeType:mt,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000})}catch(e){aMR=new MediaRecorder(st)}
+    aMR.ondataavailable=e=>{if(e.data&&e.data.size)aChunks.push(e.data)};aMR.start(1000)}).catch(()=>{say('No se pudo grabar el audio en este equipo; el texto sí se guarda')})}
+function audStop(){return new Promise(ok=>{if(!aMR||aMR.state==='inactive'){if(aStream)aStream.getTracks().forEach(t=>t.stop());ok(aChunks.length?new Blob(aChunks,{type:(aMR&&aMR.mimeType)||'audio/webm'}):null);return}
+  aMR.onstop=()=>{if(aStream)aStream.getTracks().forEach(t=>t.stop());ok(aChunks.length?new Blob(aChunks,{type:aMR.mimeType||'audio/webm'}):null)};aMR.stop()})}
+const acol=()=>db&&uname?db.collection('trabajo/'+uname+'/audios'):null;
+const blob2url=b=>new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(b)});
+async function audSave(a,blob,segs,dur){const id=uid()+uid(),d=await blob2url(blob);AUD[id]=d;const CH=700000,parts=[];for(let i=0;i<d.length;i+=CH)parts.push(d.slice(i,i+CH));
+  const c=acol();if(c){try{for(let k=0;k<parts.length;k++)await c.doc(id+'_'+k).set({d:parts[k],k,at:Date.now()})}catch(e){say('El audio quedó solo en este equipo (no se pudo subir)')}}
+  a.recs=a.recs||[];a.recs.push({id,at:Date.now(),dur,n:parts.length,tx:segs.map(x=>ts(x.s)+' '+x.text).join('\n')});persist(cur);renderSteps()}
+async function audGet(r){if(AUD[r.id])return AUD[r.id];const c=acol();if(!c)return null;let d='';for(let k=0;k<r.n;k++){const g=await c.doc(r.id+'_'+k).get();if(!g.exists)return null;d+=g.data().d}return AUD[r.id]=d}
+function renderRecs(){const box=$('recs');if(!box)return;const a=ppA();const rs=((a&&a.recs)||[]).slice().reverse();
+  box.innerHTML=rs.length?`<h3 class="rech">🎙 Grabaciones de esta actividad</h3>`+rs.map(r=>`<div class="recit"><div class="rect"><b>${esc(new Date(r.at).toLocaleString('es-CO',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}))}</b> · ${esc(mmss((r.dur||0)/60))} min<button type="button" class="del" data-play="${esc(r.id)}">▶ Escuchar</button><button type="button" class="del" data-rdel="${esc(r.id)}" style="color:#7A4A00">Quitar</button></div><audio controls hidden data-au="${esc(r.id)}"></audio><details><summary>Ver y corregir lo que se transcribió</summary><textarea data-rtx="${esc(r.id)}">${esc(r.tx||'')}</textarea><button type="button" data-rb="${esc(r.id)}" style="margin-top:6px">Rearmar pasos con este texto</button></details></div>`).join(''):''}
+const _rsOrig=renderSteps;renderSteps=function(){_rsOrig();try{renderRecs()}catch(e){}};
+$('recs').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const a=ppA();
+  if(b.dataset.play){const r=a.recs.find(x=>x.id===b.dataset.play),au=document.querySelector(`audio[data-au="${b.dataset.play}"]`);b.textContent='Cargando…';const d=await audGet(r);if(!d){b.textContent='Audio no disponible';return}au.src=d;au.hidden=false;b.hidden=true;try{await au.play()}catch(x){}}
+  if(b.dataset.rb){const r=a.recs.find(x=>x.id===b.dataset.rb);$('narr').value=(r.tx||'').replace(/^\[\d+:\d+\]\s*/gm,'').replace(/\n/g,'. ');build()}
+  if(b.dataset.rdel){if(!await ask('¿Quitar esta grabación? El audio se borra; los tiempos ya guardados se conservan.','',false))return;const r=a.recs.find(x=>x.id===b.dataset.rdel);a.recs=a.recs.filter(x=>x!==r);persist(cur);renderRecs();const c=acol();if(c)for(let k=0;k<(r.n||0);k++)try{c.doc(r.id+'_'+k).delete()}catch(x){}}});
+$('recs').addEventListener('input',e=>{const t=e.target;if(!t.dataset.rtx)return;const r=ppA().recs.find(x=>x.id===t.dataset.rtx);r.tx=t.value;rolSave()});
 /* mensajes */
 let mt;function say(t,undo){const m=$('msg');m.innerHTML=esc(t)+(undo?' <button type="button" class="del" id="undo">Deshacer</button>':'');if(undo)$('undo').onclick=()=>{undo();m.textContent='Deshecho'};clearTimeout(mt);mt=setTimeout(()=>m.textContent='',8000);const f=$('msg2');}
 /* exportar */
