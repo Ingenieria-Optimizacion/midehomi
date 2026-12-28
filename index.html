@@ -171,6 +171,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("fondo.
 .fld{position:relative}.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;font-size:18px;min-height:0;padding:4px 6px;opacity:.6}.eye.on{opacity:1}
 #addAct,#micHint{display:none!important}.ftw{display:flex;flex-direction:column;gap:4px;width:110px}.ftw input{min-height:30px;font-size:12px;padding:4px 6px;border-radius:8px}.camt img{cursor:pointer}.wk{margin-top:14px;padding:12px 14px;border-radius:14px;background:#EFE7FE;color:#321275;font-size:15px;line-height:1.5}
 .camrow{display:flex;gap:8px}.camrow .camb{flex:1}.vtile{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#321275;color:#fff;font-size:12px;font-weight:700;cursor:pointer}.markb{min-height:64px;border-radius:16px;border:2px solid #5021D5;background:#EFE7FE;color:#321275;font-weight:800;font-size:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}.markb small{font-weight:500;font-size:12px}.markb:active{background:#5021D5;color:#fff}.subh{display:block!important;background:none!important;border:0!important;padding:10px 4px 0!important;color:#5021D5;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.03em}
+.atabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}.atabs button{min-height:40px;border-radius:999px;border:1px solid #C9B8FA;background:#fff;color:#321275;font-weight:600;padding:0 14px;cursor:pointer;font-size:14px}.atabs button.on{background:#5021D5;color:#fff;border-color:#5021D5}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.atab{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}.atab th{background:#321275;color:#fff;font-weight:600;padding:8px 6px;text-align:center;white-space:nowrap}.atab td{border-bottom:1px solid #E4DAFD;padding:6px;text-align:center;vertical-align:middle}.atab td:first-child{text-align:left;font-weight:600;color:#321275}.atab tr:nth-child(even) td{background:#F7F3FF}.atab input,.atab select{min-height:34px;width:72px;padding:2px 6px;font-size:13px}.atab select{width:auto}.atab .w{color:#7A4A00;font-weight:700}
+.oit{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:#F7F3FF;border:1px solid #E4DAFD;border-radius:14px;padding:12px;margin-bottom:12px}.oit b{width:100%;color:#321275}.oit label{display:flex;flex-direction:column;font-size:12px;gap:4px;flex:1 1 140px}.oit input{min-height:40px}.oitt{font-weight:700;color:#5021D5}
+.dsp{display:flex;gap:3px;flex-wrap:wrap;justify-content:center}.dsp label{display:inline-flex;align-items:center;gap:2px;font-size:11px;border:1px solid #E4DAFD;border-radius:6px;padding:2px 4px;background:#fff;cursor:pointer}.dsp input{width:auto;min-height:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}.kpi{background:#F7F3FF;border:1px solid #E4DAFD;border-radius:14px;padding:12px}.kpi span{display:block;font-size:12px;color:#59566B}.kpi b{font-size:22px;color:#321275;font-family:Poppins,system-ui}.kpi.bad b{color:#B3261E}.kpi.ok b{color:#1E7B4C}
+.gh{font-size:15px;color:#321275;margin:18px 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.gh select{min-height:36px;font-size:13px}.gsvg{width:100%;height:auto;background:#fff;border:1px solid #E4DAFD;border-radius:12px}
+.kzc{border:1px solid #E4DAFD;border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}.kzc h4{margin:0 0 6px;color:#321275}.kzi{border-top:1px dashed #E4DAFD;padding-top:8px;margin-top:8px;display:grid;gap:6px}.kzi textarea{min-height:56px}.kzr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.kzr select{min-height:38px}.pdca{display:flex;gap:4px}.pdca button{min-height:34px;width:40px;border-radius:8px;border:1px solid #C9B8FA;background:#fff;font-weight:800;color:#321275;cursor:pointer}.pdca button.on{background:#5021D5;color:#fff}
 .camb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px dashed #9B7BF0;border-radius:14px;color:#5021D5;font-weight:600;cursor:pointer;background:var(--bg);margin:0}.camt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.camt img{width:56px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .rsum{margin:0 0 10px;font-size:14px;color:#2e7d4f;font-weight:600}.rdet{margin-top:10px}.rdet>summary{cursor:pointer;color:#5021D5;font-weight:600;font-size:14px}
 .ract.std{background:#F7F3FF}.ract.std h3::after{content:'Siempre incluida';margin-left:auto;font-size:12px;font-family:Inter;font-weight:600;padding:3px 10px;border-radius:999px;background:#321275;color:#fff}
@@ -472,6 +479,48 @@ td input{min-height:40px;width:100px;text-align:right}
   </table></div>
   <div class="msg" id="msg"></div>
 </div></section>
+<section class="work band" id="anaSec"><div class="wrap card">
+  <h2>Análisis de ingeniería del cargo</h2>
+  <p class="mhint" style="margin-top:0">Se calcula solo con los tiempos que tomaste. Completa ritmo, tipo de actividad y desperdicios para afinar el estándar y la dotación.</p>
+  <div class="atabs" role="tablist">
+    <button type="button" role="tab" data-at="est" class="on">Tiempos y estadística</button>
+    <button type="button" role="tab" data-at="lean">Lean y desperdicios</button>
+    <button type="button" role="tab" data-at="dot">Dotación y escenarios</button>
+    <button type="button" role="tab" data-at="graf">Gráficos</button>
+    <button type="button" role="tab" data-at="kz">Kaizen</button>
+  </div>
+  <div class="apane" data-ap="est">
+    <div class="oit"><b>Suplementos OIT</b>
+      <label>Necesidades personales (%)<input type="number" min="0" step="1" id="o_np"></label>
+      <label>Fatiga básica (%)<input type="number" min="0" step="1" id="o_fat"></label>
+      <label>Demoras y otros (%)<input type="number" min="0" step="1" id="o_dem"></label>
+      <span class="oitt" id="oitT"></span></div>
+    <div class="tscroll"><table class="atab" id="tEst"></table></div>
+    <p class="mhint">Ritmo = valoración del desempeño (100 % = ritmo normal; 110 % = más rápido que lo normal). Tiempo normal = promedio × ritmo. Estándar = normal × (1 + suplementos). Tomas necesarias: 95 % de confianza y ±5 % de error. Atípicos: fuera de 1,5 × rango intercuartílico.</p>
+  </div>
+  <div class="apane" data-ap="lean" hidden>
+    <div class="tscroll"><table class="atab" id="tLean"></table></div>
+    <p class="mhint"><b>VA</b> valor agregado (el paciente lo pagaría) · <b>NNVA</b> necesaria sin valor (registros, verificaciones obligatorias) · <b>D</b> desperdicio. Desperdicios (TIMWOODS): T transporte, I inventario, M movimientos, W esperas, O sobreproceso, P sobreproducción, D defectos/reprocesos, S talento no usado.</p>
+    <div id="leanSum"></div>
+  </div>
+  <div class="apane" data-ap="dot" hidden>
+    <div id="dotBox"></div>
+    <div class="oit"><b>Escenario mejorado</b>
+      <label>Eliminar desperdicio (%)<input type="number" min="0" max="100" step="5" id="s_desp"></label>
+      <label>Reducir NNVA (%)<input type="number" min="0" max="100" step="5" id="s_nnva"></label>
+      <label>Aumento de demanda (%)<input type="number" step="5" id="s_dem"></label></div>
+    <div class="tscroll"><table class="atab" id="tEsc"></table></div>
+  </div>
+  <div class="apane" data-ap="graf" hidden>
+    <h3 class="gh">Pareto de carga diaria por actividad</h3><div id="gPar"></div>
+    <h3 class="gh">Yamazumi del flujo (carga por persona vs. tiempo disponible)</h3><div id="gYam"></div>
+    <h3 class="gh">Gráfico de control (I-MR) <select id="gCtlA" aria-label="Actividad del gráfico de control"></select></h3><div id="gCtl"></div>
+  </div>
+  <div class="apane" data-ap="kz" hidden>
+    <div id="kzList"></div>
+    <p class="mhint">Registra oportunidades de mejora por actividad con su ciclo PDCA. Salen en el Excel en la hoja «Kaizen».</p>
+  </div>
+</div></section>
 <section class="work band" ><div class="wrap card rolcta"><div style="flex:1 1 300px"><h2 style="font-size:22px">Ficha del rol</h2><p>Con las actividades, pasos y tiempos que mediste, arma la ficha oficial del rol (PL-GCMO-10) con fotos y descárgala en Excel.</p></div><button type="button" id="rolOpen">📄 Crear ROL de este cargo</button></div></section>
 
 
@@ -524,7 +573,7 @@ function stats(a){const t=a.t.map(x=>x.m),n=t.length,sup=(+A().cfg.sup||0)/100;
   const s=t.reduce((p,c)=>p+c,0),s2=t.reduce((p,c)=>p+c*c,0),avg=s/n;
   const sd=n>1?Math.sqrt((s2-n*avg*avg)/(n-1)):0;
   const need=n>1?Math.ceil(Math.pow(40*Math.sqrt(Math.max(0,n*s2-s*s))/s,2)):NaN;
-  const std=avg*(1+sup);return{n,avg,min:Math.min(...t),max:Math.max(...t),sd,std,load:std*(+a.qty||0),need}}
+  const std=avg*RIT(a)*(1+sup);return{n,avg,min:Math.min(...t),max:Math.max(...t),sd,std,load:std*(+a.qty||0),need}}
 const toM=t=>{const[h,m]=String(t||'0:0').split(':');return(+h||0)*60+(+m||0)};
 const addH=(t,h)=>{let m=(toM(t)+Math.round(h*60))%1440;if(m<0)m+=1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 function fsJor(c){let d=toM(c.fsSal||'00:00')-toM(c.fsIng||'00:00');if(d<=0)d+=1440;return Math.round(d/60*100)/100}
@@ -543,7 +592,7 @@ function renderTable(){const ar=A();let tot=0;
   $('tb').innerHTML=ar.acts.length?ar.acts.map(a=>{const s=stats(a);tot+=s.load;
     const conf=!s.n?'':s.n<2?'<span class="warn">Toma más</span>':s.n>=s.need?'<span class="okc">Suficiente</span>':`<span class="warn">Faltan ${esc(s.need-s.n)} tomas</span>`;
     return `<tr><td class="name">${esc(a.name)}</td><td class="n"><input type="number" min="0" step="1" data-qty="${esc(a.id)}" value="${esc(a.qty)}" aria-label="Cantidad al día de ${esc(a.name)}"></td><td class="n">${s.n}</td><td class="n">${s.n?esc(nf(s.avg))+' min':'—'}</td><td class="n">${s.n?esc(nf(s.min))+' – '+esc(nf(s.max)):'—'}</td><td class="n">${s.n?esc(nf(s.std))+' min':'—'}</td><td class="n">${s.load?esc(hm(s.load)):'—'}</td><td>${conf}</td><td class="n"><button class="del" type="button" data-ren="${esc(a.id)}">Renombrar</button> <button class="del" type="button" data-del="${esc(a.id)}">Quitar</button></td></tr>`}).join(''):'<tr><td colspan="9">Agrega la primera actividad del área.</td></tr>';
-  renderVerdict(tot)}
+  renderVerdict(tot);try{renderAna()}catch(e){}}
 function renderVerdict(tot){try{renderFlujo()}catch(e){}const d=avail(),per=+A().cfg.per||0,cap=d*per,m=$('meter');
   if(!tot||!d){m.closest('.verdict').classList.add('empty');$('vTitle').textContent='Aún no hay resultado para este cargo';$('vText').textContent='Toma al menos un tiempo y escribe en la tabla de abajo cuántas veces al día se hace cada actividad. Aquí aparecerá la carga de trabajo y si el equipo alcanza.';$('vCarga').textContent='—';$('vFte').textContent='—';$('vOcu').textContent='—';m.firstChild.style.width='0';return}
   m.closest('.verdict').classList.remove('empty');const fte=tot/d,ocu=cap?tot/cap:Infinity,extra=Math.ceil(fte-per-1e-9);
@@ -564,7 +613,7 @@ function renderSteps(){const acts=A().acts;if(!acts.find(a=>a.id===ppId))ppId=cu
 function renderPer(){const c=A();c.people=c.people||[];if(c.curP&&!c.people.includes(c.curP))c.curP='';$('midiendo').innerHTML=`Cargo: <b>${esc(c.name)}</b> · Persona: <b>${esc(c.curP||'Sin nombre')}</b>`;const ini=n=>n.split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();$('per').innerHTML=c.people.map(n=>`<button type="button" role="radio" aria-checked="${n===c.curP}" class="pc${n===c.curP?' on':''}" data-p="${esc(n)}"><span class="pa">${esc(ini(n))}</span>${esc(n)}</button>`).join('')+`<button type="button" class="pc add" id="addPer"><span class="pa">+</span>${c.people.length?'Agregar':'Agregar persona'}</button>`}
 function stage(){const a=AR();return !a?'flujo':!a.cargos.length?'cargo':'ok'}
 function renderOnb(st){const a=AR();$('onbN1').className='os '+(st==='flujo'?'cur':'done');$('onbN2').className='os '+(st==='cargo'?'cur':'');$('onbT').textContent=st==='flujo'?'Empieza creando tu primer flujo':`Agrega el primer cargo de «${a.name}»`;$('onbP').textContent=st==='flujo'?'Un flujo es el proceso que vas a estudiar, por ejemplo «Admisión de urgencias» o «Facturación de laboratorio».':'Un cargo es el rol que vas a medir dentro del flujo, por ejemplo «Facturador» o «Auxiliar de admisiones». Luego agregas el nombre de la persona.';$('onbB').textContent=st==='flujo'?'+ Agregar flujo':'+ Agregar cargo'}
-function render(){renderAreas();const st=stage();document.querySelectorAll('.work').forEach(e=>e.hidden=st!=='ok');$('onb').hidden=st==='ok';if(st!=='ok'){renderOnb(st);return}renderPer();renderCargos();renderFlujo();renderCfg();renderActSel();renderChips();renderTable();renderList();renderSteps()}
+function render(){renderAreas();const st=stage();document.querySelectorAll('.work').forEach(e=>e.hidden=st!=='ok');$('onb').hidden=st==='ok';if(st!=='ok'){renderOnb(st);return}renderPer();renderCargos();renderFlujo();renderCfg();renderActSel();renderChips();renderTable();renderList();renderSteps();try{renderAna()}catch(e){console.warn(e)}}
 
 render();
 /* cronómetro */
@@ -714,7 +763,66 @@ ${lines.slice(0,14000)}`;
   b.disabled=false;renderSteps()}
 
 /* cargos */
-function cLoad(c){const sup=(+c.cfg.sup||0)/100;return c.acts.reduce((p,a)=>{const t=a.t.map(x=>x.m);if(!t.length)return p;return p+t.reduce((u,v)=>u+v,0)/t.length*(1+sup)*(+a.qty||0)},0)}
+/* ===== Análisis de ingeniería ===== */
+let anaTab='est';
+const RIT=a=>(+a.rit||100)/100;
+function qtl(v,q){if(!v.length)return NaN;const s=[...v].sort((x,y)=>x-y),p=(s.length-1)*q,i=Math.floor(p);return s[i]+(s[Math.min(i+1,s.length-1)]-s[i])*(p-i)}
+function adv(a,c){c=c||A();const t=a.t.map(x=>x.m),n=t.length,sup=(+c.cfg.sup||0)/100;if(!n)return{n:0,load:0};const avg=t.reduce((p,x)=>p+x,0)/n,sd=n>1?Math.sqrt(t.reduce((p,x)=>p+(x-avg)**2,0)/(n-1)):0;
+  const q1=qtl(t,.25),q3=qtl(t,.75),iq=q3-q1,out=n>=4?t.filter(x=>x<q1-1.5*iq||x>q3+1.5*iq).length:0;const nor=avg*RIT(a),std=nor*(1+sup);
+  const s=t.reduce((p,x)=>p+x,0),s2=t.reduce((p,x)=>p+x*x,0),need=n>1?Math.ceil(Math.pow(40*Math.sqrt(Math.max(0,n*s2-s*s))/s,2)):NaN;
+  return{n,avg,sd,cv:avg?sd/avg:0,p50:qtl(t,.5),p90:qtl(t,.9),out,nor,std,load:std*(+a.qty||0),need,t}}
+const CLS={VA:'Valor agregado',NNVA:'Necesaria sin valor',D:'Desperdicio'};
+const WST=[['T','Transporte'],['I','Inventario'],['M','Movimientos'],['W','Esperas'],['O','Sobreproceso'],['P','Sobreproducción'],['D','Defectos/reprocesos'],['S','Talento no usado']];
+function capOf(c){return cAvail(c)}
+function clsLoad(c){const r={VA:0,NNVA:0,D:0,X:0};for(const a of c.acts){const s=adv(a,c);r[a.cls||'X']+=s.load}return r}
+function renderAna(){if(!$('anaSec')||stage()!=='ok')return;document.querySelectorAll('.atabs button').forEach(b=>b.classList.toggle('on',b.dataset.at===anaTab));document.querySelectorAll('.apane').forEach(p=>p.hidden=p.dataset.ap!==anaTab);
+  const c=A(),acts=c.acts;const f=x=>Number.isFinite(x)?nf(x):'—';
+  if(anaTab==='est'){const o=c.cfg.oit||{};for(const k of['np','fat','dem']){const el=$('o_'+k);if(document.activeElement!==el)el.value=o[k]??''}$('oitT').textContent=`Total suplementos: ${nf(+c.cfg.sup||0,0)} %`;
+    $('tEst').innerHTML='<tr><th>Actividad</th><th>Tomas</th><th>Prom.</th><th>Desv.</th><th>CV</th><th>P50</th><th>P90</th><th>Atípicos</th><th>Ritmo %</th><th>T. normal</th><th>Estándar</th><th>Tomas nec.</th></tr>'+(acts.map(a=>{const s=adv(a);return `<tr><td>${esc(a.name)}</td><td>${s.n}</td><td>${f(s.avg)}</td><td>${f(s.sd)}</td><td class="${s.cv>.3?'w':''}">${s.n?nf(s.cv*100,0)+' %':'—'}</td><td>${f(s.p50)}</td><td>${f(s.p90)}</td><td class="${s.out?'w':''}">${s.n?s.out:'—'}</td><td><input type="number" min="50" max="150" step="5" data-rit="${esc(a.id)}" value="${esc(a.rit||100)}"></td><td>${f(s.nor)}</td><td><b>${f(s.std)}</b></td><td class="${s.n&&s.n<s.need?'w':''}">${Number.isFinite(s.need)?(s.n>=s.need?'✔ '+s.need:s.need+' (faltan '+(s.need-s.n)+')'):'—'}</td></tr>`}).join('')||'<tr><td colspan="12">Aún no hay actividades.</td></tr>')}
+  if(anaTab==='lean'){const tot=acts.reduce((p,a)=>p+adv(a).load,0);
+    $('tLean').innerHTML='<tr><th>Actividad</th><th>Tipo</th><th>Desperdicios (TIMWOODS)</th><th>Carga/día</th><th>% carga</th></tr>'+(acts.map(a=>{const s=adv(a),ds=a.desp||[];return `<tr><td>${esc(a.name)}</td><td><select data-cls="${esc(a.id)}"><option value="">—</option>${Object.keys(CLS).map(k=>`<option value="${k}"${a.cls===k?' selected':''}>${k}</option>`).join('')}</select></td><td><div class="dsp">${WST.map(([k,l])=>`<label title="${l}"><input type="checkbox" data-wst="${esc(a.id)}" value="${k}"${ds.includes(k)?' checked':''}>${k}</label>`).join('')}</div></td><td>${s.load?hm(s.load):'—'}</td><td>${tot?nf(s.load/tot*100,0)+' %':'—'}</td></tr>`}).join('')||'<tr><td colspan="5">Aún no hay actividades.</td></tr>');
+    const r=clsLoad(c),T=r.VA+r.NNVA+r.D+r.X;const k=(l,v,cl)=>`<div class="kpi ${cl||''}"><span>${l}</span><b>${T?nf(v/T*100,0)+' %':'—'}</b><span>${hm(v)} al día</span></div>`;
+    const cnt={};acts.forEach(a=>(a.desp||[]).forEach(d=>cnt[d]=(cnt[d]||0)+adv(a).load));const top=Object.entries(cnt).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([d,v])=>`${WST.find(w=>w[0]===d)[1]} (${hm(v)})`).join(' · ');
+    $('leanSum').innerHTML=`<div class="kpis">${k('Valor agregado',r.VA,'ok')}${k('Necesaria sin valor',r.NNVA)}${k('Desperdicio',r.D,'bad')}${k('Sin clasificar',r.X)}</div>${top?`<p><b>Desperdicios con más carga:</b> ${esc(top)}</p>`:''}`}
+  if(anaTab==='dot'){const cap=capOf(c),per=+c.cfg.per||0,load=acts.reduce((p,a)=>p+adv(a).load,0),fte=cap?load/cap:NaN,gap=fte-per;
+    const kk=(l,v,s,cl)=>`<div class="kpi ${cl||''}"><span>${l}</span><b>${v}</b>${s?`<span>${s}</span>`:''}</div>`;
+    let h=`<div class="kpis">${kk('Carga diaria',hm(load))}${kk('Tiempo productivo / persona',hm(cap))}${kk('FTE requeridos',Number.isFinite(fte)?nf(fte):'—')}${kk('FTE actuales',nf(per,0))}${kk('Brecha',Number.isFinite(gap)?(gap>0?'+':'')+nf(gap):'—',gap>0.05?'Falta personal':gap<-0.05?'Sobra capacidad':'Equilibrado',gap>0.05?'bad':'ok')}${kk('Ocupación',per&&cap?nf(load/(cap*per)*100,0)+' %':'—')}</div>`;
+    h+='<h3 class="gh">Takt time vs. tiempo de ciclo</h3><div class="tscroll"><table class="atab"><tr><th>Actividad</th><th>Demanda/día</th><th>Takt (min)</th><th>Ciclo estándar (min)</th><th>Resultado</th></tr>'+acts.map(a=>{const s=adv(a),q=+a.qty||0,tk=q?cap*per/q:NaN;return `<tr><td>${esc(a.name)}</td><td>${q||'—'}</td><td>${f(tk)}</td><td>${f(s.std)}</td><td class="${s.n&&q&&s.std>tk?'w':''}">${s.n&&q?(s.std>tk?'Ciclo > takt: no alcanza':'Cumple'):'—'}</td></tr>`}).join('')+'</table></div>';
+    $('dotBox').innerHTML=h;const sc=c.cfg.esc||{};for(const k of['desp','nnva','dem']){const el=$('s_'+k);if(document.activeElement!==el)el.value=sc[k]??''}
+    const r=clsLoad(c),dm=1+(+sc.dem||0)/100,mej=(r.VA+r.X+r.NNVA*(1-(+sc.nnva||0)/100)+r.D*(1-(+sc.desp||0)/100))*dm;
+    const row=(n,l)=>{const ft=cap?l/cap:NaN;return `<tr><td>${n}</td><td>${hm(l)}</td><td>${f(ft)}</td><td>${Math.ceil(ft||0)}</td><td>${nf(per,0)}</td><td class="${ft>per?'w':''}">${Number.isFinite(ft)?(ft-per>0?'+':'')+nf(ft-per):'—'}</td></tr>`};
+    $('tEsc').innerHTML='<tr><th>Escenario</th><th>Carga/día</th><th>FTE requeridos</th><th>Personas (redondeo)</th><th>Actuales</th><th>Brecha</th></tr>'+row('Actual',load)+row('Mejorado',mej)+(c.cfg.fsOn?row('Fin de semana (carga actual)',load*(cap?Math.max(0,fsJor(c.cfg)*60-(+c.cfg.fsAlm||0)-(+c.cfg.fsBrk||0)-(+c.cfg.otr||0))/cap:1)):'')}
+  if(anaTab==='graf'){$('gPar').innerHTML=svgPareto(acts.map(a=>[a.name,adv(a).load]).filter(x=>x[1]>0));$('gYam').innerHTML=svgYam();
+    const sel=$('gCtlA');const cur0=sel.value;sel.innerHTML=acts.filter(a=>a.t.length>1).map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');if(cur0&&[...sel.options].some(o=>o.value===cur0))sel.value=cur0;const ca=acts.find(a=>a.id===sel.value);$('gCtl').innerHTML=ca?svgCtl(ca):'<p class="mhint">Se necesitan al menos 2 tomas de una actividad.</p>'}
+  if(anaTab==='kz'){$('kzList').innerHTML=acts.map(a=>`<div class="kzc"><h4>${esc(a.name)} ${a.cls?`<small>· ${esc(CLS[a.cls])}</small>`:''}</h4>${(a.kz||[]).map(k=>`<div class="kzi"><textarea data-kzt="${esc(a.id)}|${esc(k.id)}" placeholder="Problema u oportunidad y la mejora propuesta">${esc(k.txt||'')}</textarea><div class="kzr"><span>PDCA:</span><div class="pdca">${['P','D','C','A'].map(s=>`<button type="button" data-kzs="${esc(a.id)}|${esc(k.id)}|${s}" class="${k.est===s?'on':''}" title="${{P:'Planear',D:'Hacer',C:'Verificar',A:'Actuar'}[s]}">${s}</button>`).join('')}</div><input data-kzr="${esc(a.id)}|${esc(k.id)}" value="${esc(k.resp||'')}" placeholder="Responsable" style="flex:1;min-width:120px;min-height:38px"><input type="number" data-kzh="${esc(a.id)}|${esc(k.id)}" value="${esc(k.ah||'')}" placeholder="Ahorro min/día" style="width:130px;min-height:38px"><button type="button" class="del" data-kzx="${esc(a.id)}|${esc(k.id)}">Quitar</button></div></div>`).join('')}<button type="button" class="del" data-kzadd="${esc(a.id)}" style="margin-top:8px">+ Oportunidad de mejora</button></div>`).join('')||'<p class="mhint">Aún no hay actividades.</p>'}}
+function svgPareto(d){if(!d.length)return '<p class="mhint">Escribe la cantidad al día de cada actividad para ver el Pareto.</p>';d.sort((x,y)=>y[1]-x[1]);const W=760,H=310,L=50,R=50,B=90,T=36,tot=d.reduce((p,x)=>p+x[1],0),mx=d[0][1],bw=(W-L-R)/d.length;let acc=0,pts=[],h='';
+  d.forEach(([n,v],i)=>{const x=L+i*bw,hh=(H-T-B)*v/mx;acc+=v;pts.push([x+bw/2,T+(H-T-B)*(1-acc/tot)]);h+=`<rect x="${x+bw*.12}" y="${H-B-hh}" width="${bw*.76}" height="${hh}" rx="4" fill="${acc/tot<=.8?'#5021D5':'#C9B8FA'}"/><text x="${x+bw/2}" y="${H-B+12}" font-size="11" fill="#321275" text-anchor="end" transform="rotate(-35 ${x+bw/2} ${H-B+12})">${esc(n.slice(0,24))}</text><text x="${x+bw/2}" y="${H-B-hh-4}" font-size="10" text-anchor="middle" fill="#321275">${Math.round(v)}</text>`});
+  const y80=T+(H-T-B)*.2;return `<svg class="gsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pareto de carga">${h}<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#E0A73A" stroke-width="2.5"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#E0A73A"/>`).join('')}<line x1="${L}" x2="${W-R}" y1="${y80}" y2="${y80}" stroke="#E0A73A" stroke-dasharray="4 4"/><text x="${W-R+4}" y="${y80+4}" font-size="11" fill="#7A4A00">80 %</text><text x="${L}" y="12" font-size="11" fill="#59566B">min/día · barras oscuras = el 80 % de la carga</text></svg>`}
+function svgYam(){const cs=AR().cargos;if(!cs.length)return '';const W=760,H=300,L=50,B=50,T=24,cols={VA:'#1E9E62',NNVA:'#E0A73A',D:'#C0392B',X:'#C9B8FA'};const data=cs.map(c=>{const r=clsLoad(c),p=Math.max(1,+c.cfg.per||0);return{n:c.name,cap:capOf(c),seg:Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v/p]))}});
+  const mx=Math.max(1,...data.map(d=>Math.max(d.cap,Object.values(d.seg).reduce((p,x)=>p+x,0))))*1.1,bw=(W-L-20)/data.length;let h='';
+  data.forEach((d,i)=>{let y=H-B;const x=L+i*bw+bw*.2,w=bw*.6;for(const k of['VA','NNVA','D','X']){const hh=(H-B-T)*d.seg[k]/mx;if(hh>0){y-=hh;h+=`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${cols[k]}"/>`}}const yc=H-B-(H-B-T)*d.cap/mx;h+=`<line x1="${x-6}" x2="${x+w+6}" y1="${yc}" y2="${yc}" stroke="#321275" stroke-width="2.5" stroke-dasharray="6 3"/><text x="${x+w/2}" y="${H-B+16}" font-size="11" text-anchor="middle" fill="#321275">${esc(d.n.slice(0,22))}</text>`});
+  return `<svg class="gsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Yamazumi">${h}<g font-size="11" fill="#59566B"><rect x="${L}" y="6" width="10" height="10" fill="#1E9E62"/><text x="${L+14}" y="15">VA</text><rect x="${L+44}" y="6" width="10" height="10" fill="#E0A73A"/><text x="${L+58}" y="15">NNVA</text><rect x="${L+104}" y="6" width="10" height="10" fill="#C0392B"/><text x="${L+118}" y="15">Desperdicio</text><rect x="${L+194}" y="6" width="10" height="10" fill="#C9B8FA"/><text x="${L+208}" y="15">Sin clasificar</text><text x="${L+310}" y="15">- - - tiempo productivo disponible por persona (min/día)</text></g></svg>`}
+function svgCtl(a){const t=a.t.map(x=>x.m),n=t.length,W=760,H=260,L=50,R=70,T=20,B=30,avg=t.reduce((p,x)=>p+x,0)/n;let mr=0;for(let i=1;i<n;i++)mr+=Math.abs(t[i]-t[i-1]);mr/=Math.max(1,n-1);const ucl=avg+2.66*mr,lcl=Math.max(0,avg-2.66*mr);
+  const mx=Math.max(ucl,...t)*1.08,mn=Math.min(lcl,...t)*.92,Y=v=>T+(H-T-B)*(1-(v-mn)/(mx-mn||1)),X=i=>L+(W-L-R)*(n>1?i/(n-1):.5);
+  const ln=(v,c,l)=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="${l==='Media'?'':'6 4'}"/><text x="${W-R+4}" y="${Y(v)+4}" font-size="11" fill="${c}">${l} ${nf(v)}</text>`;
+  const out=t.filter(v=>v>ucl||v<lcl).length;
+  return `<svg class="gsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de control">${ln(ucl,'#C0392B','LCS')}${ln(avg,'#321275','Media')}${ln(lcl,'#C0392B','LCI')}<polyline points="${t.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#5021D5" stroke-width="2"/>${t.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${v>ucl||v<lcl?'#C0392B':'#5021D5'}"/>`).join('')}<text x="${L}" y="${H-8}" font-size="11" fill="#59566B">Toma 1 → ${n} · min</text></svg><p class="mhint">${out?`<b style="color:#B3261E">${out} toma(s) fuera de control</b>: revisa qué pasó (interrupción, error de medición, caso especial).`:'Proceso estable: todas las tomas dentro de los límites.'}</p>`}
+document.querySelector('.atabs').addEventListener('click',e=>{const b=e.target.closest('[data-at]');if(!b)return;anaTab=b.dataset.at;renderAna()});
+$('gCtlA').addEventListener('change',()=>renderAna());
+const actById=id=>A().acts.find(x=>x.id===id);
+$('anaSec').addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.rit){const a=actById(d.rit);a.rit=+t.value||100;persist(cur);renderTable();renderAna()}
+  else if(d.cls){const a=actById(d.cls);a.cls=t.value||undefined;persist(cur);renderAna()}
+  else if(d.wst){const a=actById(d.wst);a.desp=a.desp||[];a.desp=t.checked?[...new Set([...a.desp,t.value])]:a.desp.filter(x=>x!==t.value);persist(cur);renderAna()}
+  else if(d.kzt||d.kzr||d.kzh){const[aid,kid]=(d.kzt||d.kzr||d.kzh).split('|');const k=(actById(aid).kz||[]).find(x=>x.id===kid);if(!k)return;if(d.kzt)k.txt=t.value;else if(d.kzr)k.resp=t.value;else k.ah=+t.value||0;persist(cur)}
+  else if(t.id&&/^o_/.test(t.id)){const c=A().cfg;c.oit=c.oit||{};c.oit[t.id.slice(2)]=t.value===''?'':+t.value;c.sup=['np','fat','dem'].reduce((p,k)=>p+(+c.oit[k]||0),0);persist(cur);renderCfg();renderTable();renderAna()}
+  else if(t.id&&/^s_/.test(t.id)){const c=A().cfg;c.esc=c.esc||{};c.esc[t.id.slice(2)]=+t.value||0;persist(cur);renderAna()}});
+$('anaSec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.kzadd){const a=actById(d.kzadd);a.kz=a.kz||[];a.kz.push({id:uid(),txt:'',est:'P',at:Date.now()});persist(cur);renderAna()}
+  else if(d.kzs){const[aid,kid,s]=d.kzs.split('|');const k=actById(aid).kz.find(x=>x.id===kid);k.est=s;persist(cur);renderAna()}
+  else if(d.kzx){const[aid,kid]=d.kzx.split('|');const a=actById(aid);a.kz=a.kz.filter(x=>x.id!==kid);persist(cur);renderAna()}});
+
+function cLoad(c){const sup=(+c.cfg.sup||0)/100;return c.acts.reduce((p,a)=>{const t=a.t.map(x=>x.m);if(!t.length)return p;return p+t.reduce((u,v)=>u+v,0)/t.length*RIT(a)*(1+sup)*(+a.qty||0)},0)}
 function cAvail(c){const k=c.cfg;return Math.max(0,(+k.jor||0)*60-(+k.alm||0)-(+k.brk||0)-(+k.otr||0))}
 function renderCargos(){const a=AR();const ic='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">';$('cargos').innerHTML=a.cargos.map(c=>{const on=c.id===a.cc,nt=c.acts.reduce((p,x)=>p+x.t.length,0),np=(c.people||[]).length;return `<div class="cc${on?' on':''}"><button type="button" class="ccm" data-cargo="${esc(c.id)}" aria-pressed="${on}"><span class="cn">${esc(c.name)}</span><span class="cs">${c.acts.length} act. · ${np} pers. · ${nt} tomas</span></button>${on?`<span class="cact"><button type="button" data-rencargo="${esc(c.id)}" aria-label="Renombrar cargo" title="Renombrar">${ic}<path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-delcargo="${esc(c.id)}" aria-label="Eliminar cargo" title="Eliminar">${ic}<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></span>`:''}</div>`}).join('')+'<button type="button" class="cc add" id="addCargo"><span class="cn">+ Agregar cargo</span><span class="cs">Facturador, auxiliar…</span></button>';
   $('vLab').textContent='Resultado del cargo: '+A().name}
@@ -986,6 +1094,12 @@ async function buildXlsx(){await loadXL();const ar=A(),c=ar.cfg,d=avail(),per=+c
     const fcm=(a.rol&&a.rol.fcom)||{};for(let j=8;j<=10;j++){const c2=row.getCell(j);c2.border=bd;const f0=((a.rol&&a.rol.fotos)||[])[j-8];if(f0&&fcm[f0]){c2.value=fcm[f0];c2.font={name:F,size:10,italic:true,color:{argb:I}};c2.alignment={vertical:'bottom',horizontal:'center',wrapText:true}}}row.height=165;
     const fs=((a.rol&&a.rol.fotos)||[]).slice(0,3);for(let j=0;j<fs.length;j++){try{const src=await fotoGet(fs[j]);if(!src)continue;const d2=await toB64(src);const[w,h]=await dims(d2);let hh=172,ww=hh*w/h;if(ww>205){ww=205;hh=ww*h/w}const id=wb.addImage({base64:b64(d2),extension:/png/.test(d2.slice(0,30))?'png':'jpeg'});wm.addImage(id,{tl:{col:7+j+0.04,row:rr-1+0.03},ext:{width:ww,height:hh}})}catch(e){}}
     rr++}}
+  {const wa=wb.addWorksheet('Análisis',{views:[{state:'frozen',ySplit:1,showGridLines:false}]});
+  wa.columns=[{header:'Actividad',width:34},{header:'Tipo',width:20},{header:'Desperdicios',width:30},{header:'Tomas',width:8},{header:'Promedio',width:10},{header:'Desv.',width:9},{header:'CV %',width:8},{header:'P50',width:9},{header:'P90',width:9},{header:'Atípicos',width:9},{header:'Ritmo %',width:9},{header:'T. normal',width:10},{header:'Suplementos %',width:12},{header:'Estándar',width:10},{header:'Cantidad/día',width:11},{header:'Carga/día (min)',width:13},{header:'Takt (min)',width:10},{header:'Tomas necesarias',width:13}];
+  wa.getRow(1).height=30;wa.getRow(1).eachCell(x=>{x.font={name:F,bold:true,color:{argb:W}};x.fill=fill(I);x.alignment={vertical:'middle',horizontal:'center',wrapText:true}});
+  const capA=avail(),perA=+c.per||0;let j2=0;for(const a of ar.acts){const s=adv(a),q=+a.qty||0;const rw=wa.addRow([a.name,a.cls?CLS[a.cls]:'',(a.desp||[]).map(k=>WST.find(w=>w[0]===k)[1]).join(', '),s.n,s.n?s.avg:null,s.n?s.sd:null,s.n?s.cv*100:null,s.n?s.p50:null,s.n?s.p90:null,s.n?s.out:null,+a.rit||100,s.n?s.nor:null,+c.sup||0,s.n?s.std:null,q,s.load||0,q&&capA?capA*perA/q:null,Number.isFinite(s.need)?s.need:null]);for(const k of[5,6,8,9,12,14,16,17])rw.getCell(k).numFmt='0.00';rw.getCell(7).numFmt='0';rw.eachCell(c2=>{c2.font={name:F,size:11};c2.border=bd;if(j2%2===0)c2.fill=fill(LL)});j2++}
+  const lt=ar.acts.reduce((p,a)=>p+adv(a).load,0),fte=capA?lt/capA:0;wa.addRow([]);for(const[l,v]of[['Carga total (min/día)',lt],['Tiempo productivo por persona (min)',capA],['FTE requeridos',fte],['FTE actuales',perA],['Brecha (FTE)',fte-perA]]){const rw=wa.addRow([l,v]);rw.getCell(1).font={name:F,bold:true,color:{argb:I}};rw.getCell(2).numFmt='0.00';rw.getCell(2).font={name:F,bold:true}}}
+  {const all=ar.acts.flatMap(a=>(a.kz||[]).map(k=>[a.name,k]));if(all.length){const wk=wb.addWorksheet('Kaizen',{views:[{state:'frozen',ySplit:1,showGridLines:false}]});wk.columns=[{header:'Actividad',width:32},{header:'Oportunidad de mejora',width:60},{header:'Estado PDCA',width:14},{header:'Responsable',width:22},{header:'Ahorro (min/día)',width:14},{header:'Fecha',width:14}];wk.getRow(1).eachCell(x=>{x.font={name:F,bold:true,color:{argb:W}};x.fill=fill(I);x.alignment={vertical:'middle',horizontal:'center'}});all.forEach(([n,k],i)=>{const rw=wk.addRow([n,k.txt||'',{P:'Planear',D:'Hacer',C:'Verificar',A:'Actuar'}[k.est]||'',k.resp||'',k.ah||null,new Date(k.at||Date.now())]);rw.getCell(6).numFmt='dd/mm/yyyy';rw.eachCell(c2=>{c2.font={name:F,size:11};c2.border=bd;c2.alignment={vertical:'top',wrapText:true};if(i%2===0)c2.fill=fill(LL)})})}}
   if(ar.acts.some(a=>(a.esp||[]).length)){const w3=wb.addWorksheet('Tiempos de espera',{views:[{state:'frozen',ySplit:1,showGridLines:false}]});
   w3.columns=[{header:'Flujo',width:22},{header:'Cargo',width:24},{header:'Persona',width:24},{header:'Actividad',width:36},{header:'Motivo de la espera',width:44},{header:'Minutos',width:11},{header:'mm:ss',width:10},{header:'Fecha y hora',width:20}];
   w3.getRow(1).height=24;w3.getRow(1).eachCell(x=>{x.font={name:F,bold:true,color:{argb:W}};x.fill=fill(I);x.alignment={vertical:'middle',horizontal:'center'}});
